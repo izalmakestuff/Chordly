@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Chordly for Android
 
 Chordly is a music player maintained by IZAL. Find music, queue tracks, follow timed lyrics and share listening parties. The player supports local files, offline playback, an equalizer, home screen widgets and optional Discord Rich Presence.
@@ -28,7 +27,6 @@ The default build works without the optional Discord SDK. The maintainer workflo
 
 ## Licensing
 
-See [LICENSE](LICENSE), [source credits](licenses/ATTRIBUTION.txt), [font licenses](licenses/) and [native dependencies](native/third_party/README.md). Preserve component notices and supply the corresponding source when distributing builds. Audio, artwork and lyrics belong to their respective rights holders.
+See [LICENSE](LICENSE), [font licenses](licenses/) and [native dependencies](native/third_party/README.md). Preserve component notices and supply the corresponding source when distributing builds. Audio, artwork and lyrics belong to their respective rights holders.
 =======
 # Chordly
->>>>>>> 3a5bd264e48662e67674e0f6aebbdffacbabe8a8
