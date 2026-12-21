@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "Chordly local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://127.0.0.1:8787"
+    },
+    {
+      "key": "code",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "admin",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "beat"
+    },
+    {
+      "key": "video",
+      "value": "example0001"
+    }
+  ],
+  "item": [
+    {
+      "name": "Summary",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/status",
+        "header": []
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/healthz",
+        "header": []
+      }
+    },
+    {
+      "name": "Clock",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/time",
+        "header": []
+      }
+    },
+    {
+      "name": "Create",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/parties",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"person0\", \"displayName\": \"Listener 0\", \"deviceId\": \"android0\"}"
+        }
+      }
+    },
+    {
+      "name": "Join",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/parties/{{code}}/join",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\": \"person1\", \"displayName\": \"Listener 1\", \"deviceId\": \"android1\"}"
+        }
+      }
+    },
+    {
+      "name": "Snapshot",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/parties/{{code}}",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Preview",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/parties/{{code}}/preview",
+        "header": []
+      }
+    },
+    {
+      "name": "Leave",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/parties/{{code}}/leave",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Close as host",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/parties/{{code}}/close",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Heartbeat",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/api/presence",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\": \"fb1d14c9-2188-4d68-b1a5-1c6788cf851a\", \"platform\": \"android\", \"open\": true}"
+        }
+      }
+    },
+    {
+      "name": "Counts",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/stats/live",
+        "header": []
+      }
+    },
+    {
+      "name": "Badge",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/stats/live/badge.svg",
+        "header": []
+      }
+    },
+    {
+      "name": "Model list",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/models",
+        "header": []
+      }
+    },
+    {
+      "name": "Model manifest",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/models/manifest",
+        "header": []
+      }
+    },
+    {
+      "name": "Single model",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/models/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Model redirect",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/models/{{id}}/download",
+        "header": []
+      }
+    },
+    {
+      "name": "Lyrics if enabled",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/api/v1/lyrics/{{video}}",
+        "header": []
+      }
+    },
+    {
+      "name": "Invitation",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/invite/{{code}}",
+        "header": []
+      }
+    },
+    {
+      "name": "QR",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/invite/{{code}}/qr.png",
+        "header": []
+      }
+    },
+    {
+      "name": "App Links",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/.well-known/assetlinks.json",
+        "header": []
+      }
+    },
+    {
+      "name": "Dashboard if enabled",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/admin",
+        "header": []
+      }
+    },
+    {
+      "name": "Aggregate metrics",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/admin/metrics",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Android release",
+      "request": {
+        "url": "{{base}}/api/v1/android",
+        "method": "GET",
+        "header": []
+      }
+    }
+  ]
+}

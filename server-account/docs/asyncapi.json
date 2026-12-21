@@ -1,0 +1,337 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Chordly Android server"
+  },
+  "channels": {
+    "room": {
+      "address": "/ws/parties/{code}",
+      "parameters": {
+        "code": {
+          "description": "Six character party code"
+        }
+      },
+      "messages": {
+        "ping": {
+          "name": "ping",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "ping"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "control": {
+          "name": "control",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "control"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "play",
+                  "pause",
+                  "seek",
+                  "setTrack",
+                  "setQueue",
+                  "queueAdd",
+                  "queueRemove",
+                  "queueClear",
+                  "queueMove",
+                  "next",
+                  "previous",
+                  "kick",
+                  "setMaxMembers",
+                  "setAutoplay",
+                  "setHostOnlyControl"
+                ]
+              },
+              "track": {
+                "type": "object",
+                "properties": {
+                  "videoId": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "artist": {
+                    "type": "string"
+                  },
+                  "durationMs": {
+                    "type": "integer"
+                  },
+                  "thumbnailUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "fromAutoplay": {
+                    "type": "boolean"
+                  }
+                }
+              },
+              "positionMs": {
+                "type": "integer"
+              },
+              "controlSeq": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "type",
+              "action"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "sync": {
+          "name": "sync",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "sync"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "syncQueue": {
+          "name": "syncQueue",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "syncQueue"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "report": {
+          "name": "report",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "report"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "welcome": {
+          "name": "welcome",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "welcome"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "pong": {
+          "name": "pong",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "pong"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "state": {
+          "name": "state",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "state"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "queue": {
+          "name": "queue",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "queue"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "members": {
+          "name": "members",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "members"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "error": {
+          "name": "error",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "error"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "bye": {
+          "name": "bye",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "bye"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        },
+        "activity": {
+          "name": "activity",
+          "payload": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "activity"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "description": "See WEBSOCKET.md for conditional fields"
+        }
+      }
+    }
+  },
+  "operations": {
+    "receiveFrames": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/room"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/room/messages/ping"
+        },
+        {
+          "$ref": "#/channels/room/messages/control"
+        },
+        {
+          "$ref": "#/channels/room/messages/sync"
+        },
+        {
+          "$ref": "#/channels/room/messages/syncQueue"
+        },
+        {
+          "$ref": "#/channels/room/messages/report"
+        }
+      ]
+    },
+    "sendFrames": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/room"
+      },
+      "messages": [
+        {
+          "$ref": "#/channels/room/messages/welcome"
+        },
+        {
+          "$ref": "#/channels/room/messages/pong"
+        },
+        {
+          "$ref": "#/channels/room/messages/state"
+        },
+        {
+          "$ref": "#/channels/room/messages/queue"
+        },
+        {
+          "$ref": "#/channels/room/messages/members"
+        },
+        {
+          "$ref": "#/channels/room/messages/error"
+        },
+        {
+          "$ref": "#/channels/room/messages/bye"
+        },
+        {
+          "$ref": "#/channels/room/messages/activity"
+        }
+      ]
+    }
+  }
+}

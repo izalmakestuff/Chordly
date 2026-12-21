@@ -1,0 +1,95 @@
+name: Build Chordly
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, android-only]
+permissions:
+  contents: read
+jobs:
+  android:
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [package, tests]
+    runs-on: ubuntu-latest
+    env:
+      CHORDLY_DISCORD_APP_ID: "1584275481031737527"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Discord Android SDK
+        env:
+          SDK_URL: ${{ secrets.CHORDLY_DISCORD_SDK_URL }}
+          SDK_PASSWORD: ${{ secrets.CHORDLY_DISCORD_SDK_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$SDK_URL" && -z "$SDK_PASSWORD" && "$GITHUB_EVENT_NAME" == push ]]; then
+            echo "::warning::No Discord secrets configured. Building without Rich Presence."
+            exit 0
+          fi
+          if [[ "$SDK_URL" != 'https://chordly.duckdns.org/private/Chordly-Discord.zip' || ! "$SDK_PASSWORD" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo "::error::Check CHORDLY_DISCORD_SDK_URL and the original 64-character hex CHORDLY_DISCORD_SDK_PASSWORD."
+            exit 1
+          fi
+          export -n SDK_PASSWORD
+          archive=$(mktemp)
+          trap 'rm -f "$archive"' EXIT
+          printf 'user = "github:%s"\n' "$SDK_PASSWORD" | curl -q --config - --basic --proto '=https' \
+            --fail --silent --max-filesize 40000000 --max-time 120 --retry 2 \
+            --output "$archive" "$SDK_URL" || { echo "::error::Private SDK download failed. Check Caddy and the Actions secrets."; exit 1; }
+          unset SDK_PASSWORD
+          python3 .github/scripts/stage-discord.py "$archive"
+          echo "VERIFY_DISCORD=1" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: temurin
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+      - name: Install Android SDK platforms and CMake
+        run: |
+          sdkmanager "build-tools;35.0.0" "platforms;android-36" "platforms;android-37.0" "cmake;3.22.1"
+          platforms="$ANDROID_HOME/platforms"
+          # Older Android Gradle plugins may use the integer API directory.
+          if [[ ! -e "$platforms/android-37" && -f "$platforms/android-37.0/android.jar" ]]; then
+            ln -s android-37.0 "$platforms/android-37"
+          fi
+          test -f "$platforms/android-37/android.jar"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: chmod +x gradlew
+      - name: Build compact Android APKs
+        if: matrix.task == 'package'
+        run: ./gradlew :app:assembleProdDebug -Pchordly.compact=true -Pandroid.injected.testOnly=false -Pkotlin.compiler.execution.strategy=in-process --max-workers=2 -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" --stacktrace
+      - name: Reject test-only, unsigned or mismatched APKs
+        if: matrix.task == 'package'
+        run: bash .github/scripts/verify-android.sh
+      - name: Sign update APKs with the permanent key
+        id: signing
+        if: matrix.task == 'package' && github.ref == 'refs/heads/main'
+        env:
+          CHORDLY_SIGNING_P12: ${{ secrets.CHORDLY_SIGNING_P12 }}
+          CHORDLY_SIGNING_PASSWORD: ${{ secrets.CHORDLY_SIGNING_PASSWORD }}
+        run: bash .github/scripts/sign-chordly.sh
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.signed == 'true'
+        with:
+          name: Chordly
+          path: ${{ runner.temp }}/chordly-signed/Chordly-*_arm64-v8a.apk
+          if-no-files-found: error
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: steps.signing.outputs.signed == 'true'
+        with:
+          name: Chordly-release-files
+          path: ${{ runner.temp }}/chordly-signed/*.apk
+          if-no-files-found: error
+          compression-level: 0
+      - name: Run Android and shared unit tests
+        if: matrix.task == 'tests'
+        run: ./gradlew :app:testProdDebugUnitTest :shared:jvmTest :sharedUi:jvmTest
+      - uses: actions/upload-artifact@v4
+        if: always() && matrix.task == 'tests'
+        with:
+          name: test-reports
+          path: '**/build/reports/tests/'

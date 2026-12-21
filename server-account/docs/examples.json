@@ -1,0 +1,578 @@
+[
+  {
+    "method": "GET",
+    "path": "/healthz",
+    "body": null,
+    "status": 200,
+    "response": {
+      "ok": true,
+      "serverMs": 1797771261637
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/time",
+    "body": null,
+    "status": 200,
+    "response": {
+      "serverMs": 1797771261638
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/stats/live",
+    "body": null,
+    "status": 200,
+    "response": {
+      "activeParties": 0,
+      "android": 0,
+      "browser": 0,
+      "online": 0,
+      "partyMembers": 0,
+      "pc": 0,
+      "updatedAt": 0
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/models/manifest",
+    "body": null,
+    "status": 200,
+    "response": {
+      "models": [
+        {
+          "id": "beat",
+          "name": "Beat tracker",
+          "filename": "beat_this_final0_q8.onnx",
+          "size": 23138816,
+          "sha256": "7801f9c1adfd5ff193f37ececa3320bf1fda1ddee2bf7de341cea4c25ffd0acd",
+          "version": "1",
+          "downloadUrl": "",
+          "available": false
+        },
+        {
+          "id": "vocals",
+          "name": "Vocal tracker",
+          "filename": "vocals_umxhq_int8.onnx",
+          "size": 9054206,
+          "sha256": "a2be987b55a29bc149d3a6ae99b08175d81f85ee292a8ea21f96c3a473bc94cb",
+          "version": "1",
+          "downloadUrl": "",
+          "available": false
+        },
+        {
+          "id": "stems",
+          "name": "Karaoke",
+          "filename": "stems_scnet_q8.onnx",
+          "size": 26844182,
+          "sha256": "2b7ea1b451dc18a4c51d25ffbd4e4b3d4570bd9a1798425ba421f05b29abede5",
+          "version": "1",
+          "downloadUrl": "",
+          "available": false
+        }
+      ],
+      "version": 1
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/models/beat/download",
+    "body": null,
+    "status": 503,
+    "response": {
+      "error": "unavailable",
+      "message": "No storage configured"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/v1/lyrics/example0001",
+    "body": null,
+    "status": 503,
+    "response": {
+      "error": "disabled",
+      "message": "Lyrics disabled"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parties",
+    "body": {
+      "userId": "person0",
+      "displayName": "Listener 0",
+      "deviceId": "android0"
+    },
+    "status": 201,
+    "response": {
+      "code": "69ESYF",
+      "party": {
+        "code": "69ESYF",
+        "createdAtMs": 1797771261640,
+        "hostOnlyControl": false,
+        "maxMembers": 5,
+        "members": [
+          {
+            "avatarUrl": null,
+            "connected": false,
+            "displayName": "Listener 0",
+            "isHost": true,
+            "joinedAtMs": 1797771261640,
+            "lastSeenMs": 1797771261640,
+            "memberId": "c7fc69d8f4cec6f4",
+            "userId": "person0"
+          }
+        ],
+        "playback": {
+          "anchorMs": 1797771261640,
+          "autoplayEnabled": false,
+          "effectivePositionMs": 0,
+          "isPlaying": false,
+          "positionMs": 0,
+          "queueIndex": -1,
+          "queueLength": 0,
+          "queueSeq": 0,
+          "seq": 0,
+          "startedBy": null,
+          "startedByName": null,
+          "track": null,
+          "updatedAtMs": 1797771261640,
+          "updatedBy": null
+        },
+        "queue": {
+          "index": -1,
+          "items": [],
+          "seq": 0
+        },
+        "serverMs": 1797771261640
+      },
+      "token": "<redacted>",
+      "you": {
+        "avatarUrl": null,
+        "connected": false,
+        "displayName": "Listener 0",
+        "isHost": true,
+        "joinedAtMs": 1797771261640,
+        "lastSeenMs": 1797771261640,
+        "memberId": "c7fc69d8f4cec6f4",
+        "userId": "person0"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/parties/69ESYF/preview",
+    "body": null,
+    "status": 200,
+    "response": {
+      "code": "69ESYF",
+      "hostName": "Listener 0",
+      "isFull": false,
+      "maxMembers": 5,
+      "memberCount": 1,
+      "members": [
+        {
+          "avatarUrl": null,
+          "displayName": "Listener 0",
+          "isHost": true
+        }
+      ]
+    }
+  },
+  {
+    "received": {
+      "party": {
+        "code": "69ESYF",
+        "createdAtMs": 1797771261640,
+        "hostOnlyControl": false,
+        "maxMembers": 5,
+        "members": [
+          {
+            "avatarUrl": null,
+            "connected": true,
+            "displayName": "Listener 0",
+            "isHost": true,
+            "joinedAtMs": 1797771261640,
+            "lastSeenMs": 1797771261642,
+            "memberId": "c7fc69d8f4cec6f4",
+            "userId": "person0"
+          }
+        ],
+        "playback": {
+          "anchorMs": 1797771261640,
+          "autoplayEnabled": false,
+          "effectivePositionMs": 0,
+          "isPlaying": false,
+          "positionMs": 0,
+          "queueIndex": -1,
+          "queueLength": 0,
+          "queueSeq": 0,
+          "seq": 0,
+          "startedBy": null,
+          "startedByName": null,
+          "track": null,
+          "updatedAtMs": 1797771261640,
+          "updatedBy": null
+        },
+        "queue": {
+          "index": -1,
+          "items": [],
+          "seq": 0
+        },
+        "serverMs": 1797771261642
+      },
+      "serverMs": 1797771261642,
+      "type": "welcome",
+      "you": {
+        "avatarUrl": null,
+        "connected": true,
+        "displayName": "Listener 0",
+        "isHost": true,
+        "joinedAtMs": 1797771261640,
+        "lastSeenMs": 1797771261642,
+        "memberId": "c7fc69d8f4cec6f4",
+        "userId": "person0"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parties/69ESYF/join",
+    "body": {
+      "userId": "person1",
+      "displayName": "Listener 1",
+      "deviceId": "android1"
+    },
+    "status": 200,
+    "response": {
+      "code": "69ESYF",
+      "party": {
+        "code": "69ESYF",
+        "createdAtMs": 1797771261640,
+        "hostOnlyControl": false,
+        "maxMembers": 5,
+        "members": [
+          {
+            "avatarUrl": null,
+            "connected": true,
+            "displayName": "Listener 0",
+            "isHost": true,
+            "joinedAtMs": 1797771261640,
+            "lastSeenMs": 1797771261642,
+            "memberId": "c7fc69d8f4cec6f4",
+            "userId": "person0"
+          },
+          {
+            "avatarUrl": null,
+            "connected": false,
+            "displayName": "Listener 1",
+            "isHost": false,
+            "joinedAtMs": 1797771261643,
+            "lastSeenMs": 1797771261643,
+            "memberId": "551e4fd2318bc44a",
+            "userId": "person1"
+          }
+        ],
+        "playback": {
+          "anchorMs": 1797771261640,
+          "autoplayEnabled": false,
+          "effectivePositionMs": 0,
+          "isPlaying": false,
+          "positionMs": 0,
+          "queueIndex": -1,
+          "queueLength": 0,
+          "queueSeq": 0,
+          "seq": 0,
+          "startedBy": null,
+          "startedByName": null,
+          "track": null,
+          "updatedAtMs": 1797771261640,
+          "updatedBy": null
+        },
+        "queue": {
+          "index": -1,
+          "items": [],
+          "seq": 0
+        },
+        "serverMs": 1797771261643
+      },
+      "token": "<redacted>",
+      "you": {
+        "avatarUrl": null,
+        "connected": false,
+        "displayName": "Listener 1",
+        "isHost": false,
+        "joinedAtMs": 1797771261643,
+        "lastSeenMs": 1797771261643,
+        "memberId": "551e4fd2318bc44a",
+        "userId": "person1"
+      }
+    }
+  },
+  {
+    "received": {
+      "party": {
+        "code": "69ESYF",
+        "createdAtMs": 1797771261640,
+        "hostOnlyControl": false,
+        "maxMembers": 5,
+        "members": [
+          {
+            "avatarUrl": null,
+            "connected": true,
+            "displayName": "Listener 0",
+            "isHost": true,
+            "joinedAtMs": 1797771261640,
+            "lastSeenMs": 1797771261642,
+            "memberId": "c7fc69d8f4cec6f4",
+            "userId": "person0"
+          },
+          {
+            "avatarUrl": null,
+            "connected": true,
+            "displayName": "Listener 1",
+            "isHost": false,
+            "joinedAtMs": 1797771261643,
+            "lastSeenMs": 1797771261644,
+            "memberId": "551e4fd2318bc44a",
+            "userId": "person1"
+          }
+        ],
+        "playback": {
+          "anchorMs": 1797771261640,
+          "autoplayEnabled": false,
+          "effectivePositionMs": 0,
+          "isPlaying": false,
+          "positionMs": 0,
+          "queueIndex": -1,
+          "queueLength": 0,
+          "queueSeq": 0,
+          "seq": 0,
+          "startedBy": null,
+          "startedByName": null,
+          "track": null,
+          "updatedAtMs": 1797771261640,
+          "updatedBy": null
+        },
+        "queue": {
+          "index": -1,
+          "items": [],
+          "seq": 0
+        },
+        "serverMs": 1797771261644
+      },
+      "serverMs": 1797771261644,
+      "type": "welcome",
+      "you": {
+        "avatarUrl": null,
+        "connected": true,
+        "displayName": "Listener 1",
+        "isHost": false,
+        "joinedAtMs": 1797771261643,
+        "lastSeenMs": 1797771261644,
+        "memberId": "551e4fd2318bc44a",
+        "userId": "person1"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/parties/69ESYF",
+    "body": null,
+    "status": 200,
+    "response": {
+      "code": "69ESYF",
+      "createdAtMs": 1797771261640,
+      "hostOnlyControl": false,
+      "maxMembers": 5,
+      "members": [
+        {
+          "avatarUrl": null,
+          "connected": true,
+          "displayName": "Listener 0",
+          "isHost": true,
+          "joinedAtMs": 1797771261640,
+          "lastSeenMs": 1797771261642,
+          "memberId": "c7fc69d8f4cec6f4",
+          "userId": "person0"
+        },
+        {
+          "avatarUrl": null,
+          "connected": true,
+          "displayName": "Listener 1",
+          "isHost": false,
+          "joinedAtMs": 1797771261643,
+          "lastSeenMs": 1797771261646,
+          "memberId": "551e4fd2318bc44a",
+          "userId": "person1"
+        }
+      ],
+      "playback": {
+        "anchorMs": 1797771261640,
+        "autoplayEnabled": false,
+        "effectivePositionMs": 0,
+        "isPlaying": false,
+        "positionMs": 0,
+        "queueIndex": -1,
+        "queueLength": 0,
+        "queueSeq": 0,
+        "seq": 0,
+        "startedBy": null,
+        "startedByName": null,
+        "track": null,
+        "updatedAtMs": 1797771261640,
+        "updatedBy": null
+      },
+      "queue": {
+        "index": -1,
+        "items": [],
+        "seq": 0
+      },
+      "serverMs": 1797771261749
+    }
+  },
+  {
+    "sent": {
+      "type": "control",
+      "controlSeq": 1,
+      "action": "setTrack",
+      "track": {
+        "videoId": "example0001",
+        "title": "Test",
+        "artist": "Example",
+        "durationMs": 180000
+      }
+    }
+  },
+  {
+    "received": {
+      "playback": {
+        "anchorMs": 1797771262100,
+        "autoplayEnabled": false,
+        "effectivePositionMs": 0,
+        "isPlaying": true,
+        "positionMs": 0,
+        "queueIndex": -1,
+        "queueLength": 0,
+        "queueSeq": 0,
+        "seq": 1,
+        "startedBy": "c7fc69d8f4cec6f4",
+        "startedByName": "Listener 0",
+        "track": {
+          "videoId": "example0001",
+          "title": "Test",
+          "artist": "Example",
+          "durationMs": 180000,
+          "fromAutoplay": false
+        },
+        "updatedAtMs": 1797771261750,
+        "updatedBy": "c7fc69d8f4cec6f4"
+      },
+      "serverMs": 1797771261750,
+      "type": "state"
+    }
+  },
+  {
+    "sent": {
+      "type": "control",
+      "controlSeq": 2,
+      "action": "seek",
+      "positionMs": 12000
+    }
+  },
+  {
+    "received": {
+      "playback": {
+        "anchorMs": 1797771262102,
+        "autoplayEnabled": false,
+        "effectivePositionMs": 12000,
+        "isPlaying": true,
+        "positionMs": 12000,
+        "queueIndex": -1,
+        "queueLength": 0,
+        "queueSeq": 0,
+        "seq": 2,
+        "startedBy": "c7fc69d8f4cec6f4",
+        "startedByName": "Listener 0",
+        "track": {
+          "videoId": "example0001",
+          "title": "Test",
+          "artist": "Example",
+          "durationMs": 180000,
+          "fromAutoplay": false
+        },
+        "updatedAtMs": 1797771261752,
+        "updatedBy": "c7fc69d8f4cec6f4"
+      },
+      "serverMs": 1797771261752,
+      "type": "state"
+    }
+  },
+  {
+    "sent": {
+      "type": "control",
+      "controlSeq": 3,
+      "action": "pause",
+      "positionMs": 15000
+    }
+  },
+  {
+    "received": {
+      "playback": {
+        "anchorMs": 1797771261754,
+        "autoplayEnabled": false,
+        "effectivePositionMs": 15000,
+        "isPlaying": false,
+        "positionMs": 15000,
+        "queueIndex": -1,
+        "queueLength": 0,
+        "queueSeq": 0,
+        "seq": 3,
+        "startedBy": "c7fc69d8f4cec6f4",
+        "startedByName": "Listener 0",
+        "track": {
+          "videoId": "example0001",
+          "title": "Test",
+          "artist": "Example",
+          "durationMs": 180000,
+          "fromAutoplay": false
+        },
+        "updatedAtMs": 1797771261754,
+        "updatedBy": "c7fc69d8f4cec6f4"
+      },
+      "serverMs": 1797771261754,
+      "type": "state"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parties/69ESYF/leave",
+    "body": {},
+    "status": 200,
+    "response": {
+      "ok": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/parties/69ESYF/close",
+    "body": {},
+    "status": 200,
+    "response": {
+      "ok": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/presence",
+    "body": {
+      "id": "fb1d14c9-2188-4d68-b1a5-1c6788cf851a",
+      "platform": "android",
+      "open": true
+    },
+    "status": 200,
+    "response": {
+      "intervalSec": 90,
+      "ok": true
+    }
+  }
+]

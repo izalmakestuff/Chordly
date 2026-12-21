@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listen together · Chordly</title><link rel="stylesheet" href="/ui.css">
+<main class="invite"><header><i></i>Chordly</header>
+{{if .Error}}<h1>{{.Error}}</h1><p>Ask the host for a fresh code.</p>
+{{else}}<p>LISTEN TOGETHER &nbsp; · &nbsp; {{.Count}} / {{.Max}} listeners</p>
+<h1 id="code">{{.Code}}</h1><img alt="Scan to join" width="174" height="174" src="/invite/{{.Code}}/qr.png">
+<a class="primary" href="{{.Deep}}">Open in Chordly</a>
+<button data-copy="{{.Code}}">Copy code</button> <button data-copy="{{.Link}}">Copy invite</button>
+<p>Or enter the code in Listen Together.</p>{{end}}
+{{if .Download}}<a href="{{.Download}}">Download Chordly for Android</a>{{end}}
+<footer>CHORDLY &nbsp; / &nbsp; IZAL</footer></main><script src="/ui.js"></script></html>

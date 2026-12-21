@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Discord sign-in · Chordly</title>
+<link rel="stylesheet" href="/site.css?v=133">
+<script src="/discord.js?v=133" defer></script>
+</head>
+<body><main class="policy wrap">
+<div class="brand"><img src="/mark.svg" alt="" width="42" height="42">Chordly</div>
+<h1>Discord sign-in</h1>
+<p id="message" role="status">Start a new sign-in from Discord settings in Chordly. JavaScript must be enabled.</p>
+{{if .Path}}
+<section id="handoff" hidden>
+<h2>Finish on your phone</h2>
+<p>Scan with the camera on the phone where you started sign-in. Open the Chordly link and tap <strong>Return to Chordly</strong>. No Discord login is needed on that phone.</p>
+<svg role="img" aria-label="Private Discord sign-in QR code" viewBox="0 0 {{.Size}} {{.Size}}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path fill="black" d="{{.Path}}"/></svg>
+<p>Keep this QR private. Only scan it if you started this connection. Close this tab once connected.</p>
+</section>
+{{end}}
+<button id="back" class="outline" type="button" disabled>Return to Chordly</button>
+<p id="help"></p>
+</main></body></html>

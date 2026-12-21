@@ -1,0 +1,31 @@
+[Unit]
+Description=Chordly Android companion
+After=network.target
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=chordly
+StateDirectoryMode=0700
+WorkingDirectory=/opt/chordly
+EnvironmentFile=/etc/chordly/server.env
+ExecStart=/opt/chordly/chordly
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LimitNOFILE=1024
+TasksMax=64
+CPUWeight=25
+MemoryHigh=112M
+MemoryMax=160M
+UMask=0077
+[Install]
+WantedBy=multi-user.target

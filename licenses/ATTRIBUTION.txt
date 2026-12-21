@@ -1,0 +1,10 @@
+Chordly for Android | Source credits
+
+Modified on 20 December 2026 for the Chordly project with IZAL branding. This is an independent fork. Original copyright notices remain with the code.
+
+- [BitChord](https://github.com/kushagrasinghx/BitChord/tree/7fea3d11b6e76d142ff78ce36fd24034c820cac0) by Kushagra Singh and contributors, GPL v3, supplies the Android application, player service, search, home feed, autoplay, stream resolution, lyrics, shared UI and supporting modules.
+- [SimpMusic](https://github.com/maxrave-dev/SimpMusic/tree/a48c68812aa1e4a998a88031e46382da52bf417a) by maxrave-dev and contributors, GPL v3. ChordlyMoodCard adapts MoodCategoryCard and the playlist title gradient from PlaylistThumbnail. The home filters, player and library are visual adaptations. Poppins fonts are from this checkout and covered by licenses/Poppins-OFL.txt.
+
+Changes include package identifiers, user-facing branding and links, logo vectors and launcher resources, theme, typography, home, library, search, explore, playback controls, share cards, release selection, tests and build workflow. The source includes the upstream licence in LICENSE and additional font and native component notices. Third-party services, protocols and support files retain their own identities.
+
+21 December 2026 | Android namespace and native library migration, removal of other app targets, session recovery and documentation updates by the Chordly project.

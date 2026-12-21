@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081411">
+<title>Chordly — Music for Android</title>
+<meta name="description" content="Discover music, follow synced lyrics and listen with friends. Explore Chordly and download the Android app.">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/site.css?v=132"><script defer src="/site.js?v=132"></script>
+</head><body>
+<header class="wrap"><a class="brand" href="/"><img src="/mark.svg" alt="" width="42" height="42">Chordly</a>
+<nav><a href="#features">Features</a><a href="#reports">Scan reports</a><a href="#faq">FAQ</a></nav>
+<a class="outline" href="#download">Get Chordly <span aria-hidden="true">↓</span></a></header>
+<main>
+<section class="hero wrap" id="download">
+<div class="intro">
+<div class="tag"><i></i> Music player for Android</div>
+<h1>Every song.<br><em>Closer.</em></h1>
+<p>Find your next favorite track, follow the lyrics and listen in sync with friends. All in one player.</p>
+<div class="actions"><a class="cta" href="/download" id="apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download for Android</a>
+<button id="qr" aria-label="Scan with your phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v5h-5M12 12h1"/></svg></button></div>
+<div class="meta">Free &nbsp; · &nbsp; Android 8.0+ &nbsp; · &nbsp; <a id="source" href="https://github.com/izalmakestuff/Chordly/releases">Source &amp; licenses</a></div>
+<a class="trustlink" href="#reports">Check APK scan reports ↓</a>
+<div id="state" role="status"></div>
+</div>
+<figure>
+<div class="record" aria-hidden="true"></div>
+<div class="phone">
+<div class="screen">
+<div class="top"><span>⌄</span> Now playing <span>•••</span></div>
+<div class="panel">
+<div class="track"><div><strong>Drift</strong><small>Chordly Sessions</small></div>
+<button id="heart" aria-label="Like preview" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 7C17 0 27 4 21 12Z"/></svg></button></div>
+<input type="range" aria-label="Preview position in seconds" value="0" max="24" step=".1"><div class="clock"><time>0:00</time><span>0:24</span></div>
+<div class="controls"><button aria-label="Back 10 seconds" id="back"><svg viewBox="0 0 24 24"><path d="M12 4v16L1 12zM23 4v16l-11-8z"/></svg></button>
+<button id="play" aria-label="Play Drift"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9Z"/></svg></button>
+<button aria-label="Forward 10 seconds" id="next"><svg viewBox="0 0 24 24"><path d="M1 4v16l11-8zM12 4v16l11-8z"/></svg></button></div>
+<div class="wave" aria-hidden="true"></div></div>
+</div></div>
+<figcaption>Try the player <span>↗</span></figcaption>
+<audio preload="none" src="/drift.mp3"></audio><small id="error" role="status"></small>
+</figure></section>
+<section class="wrap" id="features">
+<div class="tag">Inside Chordly</div><h2>Make it&nbsp;<em>yours.</em></h2>
+<div class="cards">
+<article><div class="lines" aria-hidden="true"><span>Across the hills</span><b>Into the light</b><span>We go</span></div><h3>Synced lyrics</h3><p>Follow the song line by line, or word by word when timing is available. Tap a line to jump back in.</p></article>
+<article><div class="friends" aria-hidden="true"><i>A</i><i>J</i><i>M</i></div><h3>Listen Together</h3><p>Send an invite link to friends. Start the same track together and share the queue from wherever you are.</p></article>
+<article><div class="bars" aria-hidden="true"></div><h3>Equalizer</h3><p>Bring out the vocals or give the bass a little more room. Tune playback to your headphones.</p></article>
+</div>
+<div class="extras"><div><h3>Recently played</h3><p>Return to tracks you heard earlier, straight from Home.</p></div><div><h3>Discord Rich Presence</h3><p>Choose when to show friends what’s playing on your profile.</p></div><div><h3>Home screen widgets</h3><p>Pause, resume or skip without opening the player.</p></div></div>
+</section>
+<section class="wrap trust" id="reports" aria-labelledby="reportTitle">
+<div class="tag">APK scan reports</div><h2 id="reportTitle">Check your <em>download.</em></h2>
+<p id="scanStatus" role="status">Checking for an Android release…</p>
+<div id="scanData" hidden>
+<div class="scanGrid">
+<a id="vt" target="_blank" rel="noopener noreferrer"><strong>VirusTotal</strong><span></span></a>
+<a id="md" target="_blank" rel="noopener noreferrer"><strong>MetaDefender</strong><span></span></a>
+</div>
+<div class="fingerprint"><div><small>SHA-256</small><code id="checksum"></code></div><button id="copyHash">Copy hash</button></div>
+<p>Compare this fingerprint with the SHA-256 of the APK you downloaded. If they differ, don’t install it. Scans can miss threats. Keep Play Protect enabled.</p>
+</div></section>
+<section class="wrap faq" id="faq"><h2>Questions?</h2><div>
+<details><summary>How do I install Chordly?</summary><p>Tap Download for Android and open the APK when it finishes. If prompted, allow installs from your browser for this installation. Keep Play Protect on and let it scan the file. Stop if it flags the app as harmful.</p></details>
+<details><summary>Do I need an account?</summary><p>Use your YouTube Music sign-in to personalize playback. Connecting Discord and backing up your recent history are optional.</p></details>
+<details><summary>Where does the music come from?</summary><p>Playback comes from third-party services, including YouTube and YouTube Music. Availability depends on your region, account and the provider’s terms. <a href="/disclaimer">Read the content disclaimer</a>.</p></details>
+<details><summary>How can I report a problem?</summary><p>Send IZAL a <a href="https://forms.gle/92KX3wMaGvuN7hUB9">bug report</a> with the app version and what happened. Leave out private account details and recovery keys.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><div><a class="brand" href="/"><img src="/mark.svg" alt="" width="36" height="36">Chordly</a><span>By <a href="https://github.com/izalmakestuff">IZAL</a></span></div>
+<nav><a href="/terms">Terms &amp; Conditions</a><a href="/privacy">Privacy Policy</a><a href="/disclaimer">Disclaimer</a><a href="https://forms.gle/92KX3wMaGvuN7hUB9">Contact</a></nav>
+<p>Chordly and its developer do not host or own the third-party songs you stream. Audio, artwork, lyrics and track information come from external sources, including YouTube. Rights remain with their respective owners.</p></footer>
+<dialog><button id="close" aria-label="Close">×</button><h3>Get Chordly</h3><img src="/android-qr.png" width="240" height="240" alt="QR code for this download page"><p>Scan with your Android camera.</p></dialog>
+</body></html>
