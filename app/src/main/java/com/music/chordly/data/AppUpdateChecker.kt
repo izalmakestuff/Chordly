@@ -260,6 +260,9 @@ object AppUpdateChecker {
                     ?.removePrefix("sha256:")
                     ?.takeIf { it.length == 64 }
                 val size = asset["size"]?.jsonPrimitive?.contentOrNull?.toLongOrNull()
+                // Skip incomplete uploads so another compatible APK can still be selected.
+                if (tag != null && (digest?.matches(Regex("[a-f0-9]{64}")) != true ||
+                        (size ?: 0) <= 0 || !url.endsWith("/$tag/$name"))) return@mapNotNull null
                 UpdateAsset(name, url, digest, size)
             }
             .orEmpty()

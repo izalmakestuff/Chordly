@@ -454,6 +454,7 @@ internal fun <T> loadedWhole(songs: List<T>, continuation: String?): List<T> =
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ListenerAlerts.schedule(applicationContext)
         com.music.chordly.data.discord.SocialPresence.install(this, BuildConfig.DISCORD_APP_ID)
         enableEdgeToEdge()
         // Before the composition, so a cold launch from a widget's artwork has
@@ -462,6 +463,7 @@ class MainActivity : AppCompatActivity() {
         JamInviteLink.consume(intent)
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
+        ListenerAlerts.consume(intent)
         setContent {
             val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
             val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
@@ -581,6 +583,7 @@ class MainActivity : AppCompatActivity() {
         PlayerDeepLink.consume(intent)
         JamInviteLink.consume(intent)
         MusicLink.consume(intent)
+        ListenerAlerts.consume(intent)
     }
 }
 
@@ -5934,6 +5937,7 @@ private fun ChordlyApp(
 
         loginOverlay()
 
+        if (onboardingComplete) ListenerInbox { showUpdateDialog = true }
         if (showUpdateDialog && onboardingComplete) {
             updateNotice?.let { update ->
                 UpdateDialogHost(update, hazeState, onClose = { showUpdateDialog = false })

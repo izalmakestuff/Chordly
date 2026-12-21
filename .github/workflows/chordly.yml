@@ -74,13 +74,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: steps.signing.outputs.signed == 'true'
         with:
-          name: Chordly
-          path: ${{ runner.temp }}/chordly-signed/Chordly-*_arm64-v8a.apk
-          if-no-files-found: error
-          compression-level: 0
-      - uses: actions/upload-artifact@v4
-        if: steps.signing.outputs.signed == 'true'
-        with:
           name: Chordly-release-files
           path: ${{ runner.temp }}/chordly-signed/*.apk
           if-no-files-found: error

@@ -2075,6 +2075,11 @@ fun SettingsScreen(
         // the whole list, so it goes when the list is narrowed to a few rows.
         if (section == null && searchQuery.isBlank()) {
         historyBackup()
+        SettingsGroup {
+            SettingsRow(icon = SfIcons.Tune, title = "Notifications",
+                subtitle = "Inbox, music picks, releases and updates",
+                onClick = { com.music.chordly.ListenerAlerts.open.value = true })
+        }
         SoftwareUpdateRow(version, onSoftwareUpdate)
         Text(
             text = buildAnnotatedString {

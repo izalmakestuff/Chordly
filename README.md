@@ -22,11 +22,12 @@ The default build works without the optional Discord SDK. The maintainer workflo
 - `app` contains Android activities, the media service, widgets and native audio processing.
 - `shared` contains the data models, network clients, lyrics and playback logic.
 - `sharedUi` contains Compose screens, player controls and resources.
-- [Server and website](server-account/README.md) describes the optional Chordly services.
 - [Development notes](ADDITIONAL.md) cover testing, configuration and reporting.
 
 ## Licensing
 
 See [LICENSE](LICENSE), [font licenses](licenses/) and [native dependencies](native/third_party/README.md). Preserve component notices and supply the corresponding source when distributing builds. Audio, artwork and lyrics belong to their respective rights holders.
-=======
-# Chordly
+
+## Notifications
+
+Open Settings → Notifications to opt into announcements, update alerts, daily suggestions and new releases. Checks run periodically while connected. Music preferences stay on the device. The first artist check establishes a baseline.

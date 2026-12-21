@@ -28,6 +28,9 @@ for apk in app/build/outputs/apk/prod/debug/*.apk; do
     --key-pass env:CHORDLY_SIGNING_PASSWORD --v4-signing-enabled false --out "$out" "$apk"
   "$tools/apksigner" verify --print-certs "$out"
 done
+for suffix in '' _arm64-v8a _armeabi-v7a _x86_64; do
+  test -s "$dest/Chordly-v$version$suffix.apk" || { echo "Missing signed Android build $suffix"; exit 1; }
+done
 unset CHORDLY_SIGNING_PASSWORD
 bash .github/scripts/verify-android.sh "$dest"
 echo "signed=true" >> "$GITHUB_OUTPUT"

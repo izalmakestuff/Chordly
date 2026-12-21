@@ -72,7 +72,7 @@ class VersionAudioAlignerCorrelationTest {
         assertEquals(0.0, result.confidence, 0.0)
     }
 
-    /** The pre-FFT implementation, verbatim, as the reference oracle. */
+    /** The pre-FFT implementation, verbatim, as the reference implementation. */
     private fun bruteForce(
         sourceEnv: FloatArray,
         targetEnv: FloatArray,

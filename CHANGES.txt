@@ -1,6 +1,9 @@
+Chordly 1.13.0
+Optional notifications for recommendations, followed artists, app updates and announcements.
+
 Chordly for Android | 21 December 2026
 
 Renamed application sources, resources and native entry points while keeping the installed package ID.
-Removed the separate TV, watch and Windows application targets. Consolidated server documentation under server-account.
+Removed the separate TV, watch and Windows application targets.
 Added encrypted Discord session recovery, retry after connectivity loss and local session removal on disconnect.
 Updated build instructions and public support links. See licenses/ATTRIBUTION.txt for source history.

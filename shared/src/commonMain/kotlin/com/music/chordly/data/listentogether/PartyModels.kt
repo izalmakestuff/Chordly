@@ -9,8 +9,7 @@ import kotlinx.serialization.Serializable
  * The server speaks camelCase for exactly this reason — it has no other client
  * — so these carry no `@SerialName` and will not need any. If a field ever has
  * to be renamed on one side, rename it on both rather than papering over the
- * difference here; the protocol is documented in `server-account/docs/WEBSOCKET.md` and that
- * document is the contract.
+ * difference here.
  */
 
 /**

@@ -983,6 +983,10 @@ object YtMusicRepository {
         return out.values.toList()
     }
 
+    suspend fun followedArtists(): Result<List<ShelfItem>> = call("library:followed") {
+        libraryItemsPaged("FEmusic_library_corpus_artists")
+    }
+
     private suspend fun libraryItemsPaged(browseId: String): List<ShelfItem> = itemsPaged(browseId, null)
 
     const val MAX_PAGES = 10
