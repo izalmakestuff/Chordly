@@ -17,6 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prepare Discord Android SDK
+        if: matrix.task == 'package'
         env:
           SDK_URL: ${{ secrets.CHORDLY_DISCORD_SDK_URL }}
           SDK_PASSWORD: ${{ secrets.CHORDLY_DISCORD_SDK_PASSWORD }}
@@ -35,8 +36,8 @@ jobs:
           archive=$(mktemp)
           trap 'rm -f "$archive"' EXIT
           printf 'user = "github:%s"\n' "$SDK_PASSWORD" | curl -q --config - --basic --proto '=https' \
-            --fail --silent --max-filesize 40000000 --max-time 120 --retry 2 \
-            --output "$archive" "$SDK_URL" || { echo "::error::Private SDK download failed. Check Caddy and the Actions secrets."; exit 1; }
+            --fail --silent --show-error --max-filesize 40000000 --connect-timeout 20 --max-time 120 --retry 3 --retry-connrefused \
+            --output "$archive" "$SDK_URL" || { echo "::error::Private SDK download failed. See curl error above."; exit 1; }
           unset SDK_PASSWORD
           python3 .github/scripts/stage-discord.py "$archive"
           echo "VERIFY_DISCORD=1" >> "$GITHUB_ENV"
