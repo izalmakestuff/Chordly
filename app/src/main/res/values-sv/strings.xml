@@ -1633,4 +1633,6 @@
     <string name="karaoke_reason_32bit">Endast 32-bitars (kräver 64-bitars)</string>
     <string name="karaoke_reason_too_slow">Hastighet: %1$s× uppspelningen på %2$d trådar (kräver %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">För långsam för att hänga med uppspelningen</string>
+    <string name="lyrics_check_alternatives">Söker efter låttexter i andra källor…</string>
+    <string name="lyrics_no_alternative">Ingen annan låttext hittades. Kontrollera aktiva källor i inställningarna.</string>
 </resources>

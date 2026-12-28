@@ -1615,4 +1615,6 @@
     <string name="karaoke_reason_32bit">32비트 전용(64비트 필요)</string>
     <string name="karaoke_reason_too_slow">속도: 스레드 %2$d개로 재생 속도의 %1$s배(%3$s배 필요)</string>
     <string name="karaoke_reason_too_slow_untimed">재생을 따라가기에는 너무 느림</string>
+    <string name="lyrics_check_alternatives">다른 가사 제공처 확인 중…</string>
+    <string name="lyrics_no_alternative">다른 가사를 찾지 못했습니다. 설정에서 활성화된 제공처를 확인하세요.</string>
 </resources>

@@ -35,9 +35,27 @@ jobs:
           export -n SDK_PASSWORD
           archive=$(mktemp)
           trap 'rm -f "$archive"' EXIT
-          printf 'user = "github:%s"\n' "$SDK_PASSWORD" | curl -q --config - --basic --proto '=https' \
-            --fail --silent --show-error --max-filesize 40000000 --connect-timeout 20 --max-time 120 --retry 3 --retry-connrefused \
-            --output "$archive" "$SDK_URL" || { echo "::error::Private SDK download failed. See curl error above."; exit 1; }
+          # Resume partial transfers within this job. Never cache or publish the SDK.
+          for attempt in 1 2 3; do
+            echo "Discord SDK attempt $attempt, starting at $(stat -c %s "$archive") bytes"
+            if printf 'user = "github:%s"\n' "$SDK_PASSWORD" | curl -q --config - --basic --proto '=https' \
+              --fail --silent --show-error --max-filesize 40000000 --connect-timeout 25 \
+              --max-time 600 --speed-limit 1024 --speed-time 60 --continue-at - \
+              --output "$archive" "$SDK_URL"; then
+              break
+            else
+              rc=$?
+            fi
+            if (( attempt == 3 )); then
+              echo "::error::Discord SDK transfer failed after three attempts (curl $rc)."
+              exit "$rc"
+            fi
+            # If the server declined the range, restart with an empty file.
+            if (( rc == 33 || rc == 36 )); then
+              : > "$archive"
+            fi
+            sleep "$((attempt * 3))"
+          done
           unset SDK_PASSWORD
           python3 .github/scripts/stage-discord.py "$archive"
           echo "VERIFY_DISCORD=1" >> "$GITHUB_ENV"

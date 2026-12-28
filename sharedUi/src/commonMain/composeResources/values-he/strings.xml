@@ -238,4 +238,5 @@
         <item quantity="two">%1$d פריטים</item>
         <item quantity="other">%1$d פריטים</item>
     </plurals>
+    <string name="lyrics_try_another">ניסיון עם ספק אחר</string>
 </resources>

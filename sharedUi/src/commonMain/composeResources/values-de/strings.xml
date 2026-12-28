@@ -237,4 +237,5 @@
         <item quantity="one">%1$d Element</item>
         <item quantity="other">%1$d Elemente</item>
     </plurals>
+    <string name="lyrics_try_another">Anderen Anbieter testen</string>
 </resources>

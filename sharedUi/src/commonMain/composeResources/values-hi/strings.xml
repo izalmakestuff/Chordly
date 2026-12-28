@@ -237,4 +237,5 @@
         <item quantity="one">%1$d आइटम</item>
         <item quantity="other">%1$d आइटम</item>
     </plurals>
+    <string name="lyrics_try_another">दूसरा स्रोत आज़माएँ</string>
 </resources>

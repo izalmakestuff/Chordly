@@ -1740,4 +1740,6 @@
     <string name="karaoke_reason_32bit">Hanya 32-bit (perlu 64-bit)</string>
     <string name="karaoke_reason_too_slow">Kecepatan: %1$s× pemutaran dengan %2$d thread (perlu %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">Terlalu lambat untuk mengikuti pemutaran</string>
+    <string name="lyrics_check_alternatives">Memeriksa penyedia lirik lain…</string>
+    <string name="lyrics_no_alternative">Tidak ditemukan lirik yang berbeda. Periksa penyedia yang aktif di Setelan.</string>
 </resources>

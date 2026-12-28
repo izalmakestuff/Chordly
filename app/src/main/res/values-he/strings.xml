@@ -1779,4 +1779,6 @@
     <string name="karaoke_reason_32bit">‏32 סיביות בלבד (נדרש 64 סיביות)</string>
     <string name="karaoke_reason_too_slow">מהירות: פי %1$s מההשמעה ב-%2$d תהליכונים (נדרש פי %3$s)</string>
     <string name="karaoke_reason_too_slow_untimed">איטי מדי כדי לעמוד בקצב ההשמעה</string>
+    <string name="lyrics_check_alternatives">נבדקים ספקים אחרים למילות השיר…</string>
+    <string name="lyrics_no_alternative">לא נמצאה גרסה אחרת של המילים. יש לבדוק אילו ספקים מופעלים בהגדרות.</string>
 </resources>

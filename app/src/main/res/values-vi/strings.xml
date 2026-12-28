@@ -1680,4 +1680,6 @@
     <string name="karaoke_reason_32bit">Chỉ 32-bit (cần 64-bit)</string>
     <string name="karaoke_reason_too_slow">Tốc độ: %1$s× tốc độ phát trên %2$d luồng (cần %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">Quá chậm để theo kịp khi phát</string>
+    <string name="lyrics_check_alternatives">Đang kiểm tra các nguồn lời bài hát khác…</string>
+    <string name="lyrics_no_alternative">Không tìm thấy lời bài hát khác. Hãy kiểm tra các nguồn đã bật trong phần Cài đặt.</string>
 </resources>

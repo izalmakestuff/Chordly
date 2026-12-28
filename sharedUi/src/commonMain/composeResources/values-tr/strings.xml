@@ -237,4 +237,5 @@
         <item quantity="one">%1$d öğe</item>
         <item quantity="other">%1$d öğe</item>
     </plurals>
+    <string name="lyrics_try_another">Başka sağlayıcı dene</string>
 </resources>

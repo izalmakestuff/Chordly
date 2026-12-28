@@ -1813,4 +1813,6 @@
     <string name="karaoke_reason_32bit">Только 32 бита (нужно 64 бита)</string>
     <string name="karaoke_reason_too_slow">Скорость: %1$s× от воспроизведения на %2$d потоках (нужно %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">Слишком медленно, чтобы успевать за воспроизведением</string>
+    <string name="lyrics_check_alternatives">Проверяем другие источники текста…</string>
+    <string name="lyrics_no_alternative">Другой текст не найден. Проверьте включённые источники в настройках.</string>
 </resources>

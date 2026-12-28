@@ -1769,4 +1769,6 @@
     <string name="karaoke_reason_32bit">सिर्फ़ 32-बिट (चाहिए 64-बिट)</string>
     <string name="karaoke_reason_too_slow">रफ़्तार: %2$d थ्रेड पर प्लेबैक की %1$s× (चाहिए %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">प्लेबैक के साथ चलने के लिए बहुत धीमा</string>
+    <string name="lyrics_check_alternatives">गाने के बोल के लिए दूसरे स्रोत जाँचे जा रहे हैं…</string>
+    <string name="lyrics_no_alternative">गाने के अलग बोल नहीं मिले। सेटिंग में चालू स्रोतों की जाँच करें।</string>
 </resources>

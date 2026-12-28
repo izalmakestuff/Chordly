@@ -319,4 +319,5 @@
     <plurals name="library_item_count">
         <item quantity="other">%1$d개 항목</item>
     </plurals>
+    <string name="lyrics_try_another">다른 제공처 시도</string>
 </resources>

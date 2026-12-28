@@ -1746,4 +1746,6 @@
     <string name="karaoke_reason_32bit">32 บิตเท่านั้น (ต้องการ 64 บิต)</string>
     <string name="karaoke_reason_too_slow">ความเร็ว: %1$s เท่าของการเล่นด้วย %2$d เธรด (ต้องการ %3$s เท่า)</string>
     <string name="karaoke_reason_too_slow_untimed">ช้าเกินกว่าจะตามการเล่นทัน</string>
+    <string name="lyrics_check_alternatives">กำลังตรวจสอบเนื้อเพลงจากแหล่งอื่น…</string>
+    <string name="lyrics_no_alternative">ไม่พบเนื้อเพลงที่ต่างออกไป ตรวจสอบแหล่งที่เปิดใช้งานในการตั้งค่า</string>
 </resources>

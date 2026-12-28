@@ -331,4 +331,5 @@
         <item quantity="one">%1$d objekt</item>
         <item quantity="other">%1$d objekt</item>
     </plurals>
+    <string name="lyrics_try_another">Prova en annan källa</string>
 </resources>

@@ -1711,4 +1711,6 @@
     <string name="karaoke_reason_32bit">只支援 32 位元（需要 64 位元）</string>
     <string name="karaoke_reason_too_slow">速度：%2$d 條執行緒下為播放速度的 %1$s 倍（需要 %3$s 倍）</string>
     <string name="karaoke_reason_too_slow_untimed">速度太慢，追不上播放</string>
+    <string name="lyrics_check_alternatives">正在檢查其他歌詞來源…</string>
+    <string name="lyrics_no_alternative">找不到不同的歌詞。請在設定中檢查已啟用的來源。</string>
 </resources>

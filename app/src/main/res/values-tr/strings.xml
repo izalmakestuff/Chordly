@@ -1726,4 +1726,6 @@
     <string name="karaoke_reason_32bit">Yalnızca 32 bit (64 bit gerekir)</string>
     <string name="karaoke_reason_too_slow">Hız: %2$d iş parçacığıyla oynatmanın %1$s katı (%3$s kat gerekir)</string>
     <string name="karaoke_reason_too_slow_untimed">Oynatmaya yetişemeyecek kadar yavaş</string>
+    <string name="lyrics_check_alternatives">Diğer şarkı sözü sağlayıcıları kontrol ediliyor…</string>
+    <string name="lyrics_no_alternative">Farklı şarkı sözü bulunamadı. Ayarlardaki etkin sağlayıcıları kontrol edin.</string>
 </resources>

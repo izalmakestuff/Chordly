@@ -331,4 +331,5 @@
         <item quantity="one">%1$d مورد</item>
         <item quantity="other">%1$d مورد</item>
     </plurals>
+    <string name="lyrics_try_another">امتحان منبع دیگر</string>
 </resources>

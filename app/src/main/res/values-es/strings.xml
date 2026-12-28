@@ -1746,4 +1746,6 @@
     <string name="karaoke_reason_32bit">Solo 32 bits (necesita 64 bits)</string>
     <string name="karaoke_reason_too_slow">Velocidad: %1$s× la reproducción con %2$d hilos (necesita %3$s×)</string>
     <string name="karaoke_reason_too_slow_untimed">Demasiado lento para seguir la reproducción</string>
+    <string name="lyrics_check_alternatives">Buscando letras en otros proveedores…</string>
+    <string name="lyrics_no_alternative">No se encontraron letras distintas. Revisa los proveedores activos en Ajustes.</string>
 </resources>

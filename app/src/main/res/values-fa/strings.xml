@@ -1538,4 +1538,6 @@
     <string name="karaoke_reason_too_slow_untimed">برای همگام ماندن با پخش خیلی کند است</string>
     <string name="smart_track_buffering">بافر هوشمند آهنگ</string>
     <string name="smart_track_buffering_subtitle">ذخیره موقت کل آهنگ برای جلوگیری از قطع پخش. فضای ذخیره‌سازی و داده بیشتری مصرف می‌کند</string>
+    <string name="lyrics_check_alternatives">در حال بررسی دیگر منابع متن آهنگ…</string>
+    <string name="lyrics_no_alternative">متن متفاوتی پیدا نشد. منابع فعال را در تنظیمات بررسی کنید.</string>
 </resources>
