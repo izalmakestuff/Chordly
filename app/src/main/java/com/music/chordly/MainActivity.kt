@@ -220,6 +220,7 @@ import com.music.chordly.playback.QueueBuilder
 import com.music.chordly.playback.QueueCoordinator
 import com.music.chordly.playback.QueueCoordinator.asQueueEntry
 import com.music.chordly.playback.QueueShuffle
+import com.music.chordly.playback.ChristmasProgress
 import com.music.chordly.ui.screens.isSpeedDialSource
 import com.music.chordly.playback.QueueSource
 import com.music.chordly.playback.cast.CastController
@@ -382,6 +383,7 @@ import com.music.chordly.data.settings.LocalMusicSort
 import com.music.chordly.ui.screens.HomeScreen
 import com.music.chordly.ui.screens.MixesScreen
 import com.music.chordly.ui.screens.LibraryGridPage
+import com.music.chordly.ui.screens.usesSpotifyStylePage
 import com.music.chordly.ui.screens.LibraryScreen
 import com.music.chordly.ui.screens.MoodGenrePlaylistsScreen
 import com.music.chordly.ui.screens.SearchScreen
@@ -452,9 +454,23 @@ internal fun <T> loadedWhole(songs: List<T>, continuation: String?): List<T> =
 
 
 class MainActivity : AppCompatActivity() {
+    private val alertPermission = registerForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { ListenerAlerts.schedule(applicationContext) }
+
+    override fun onResume() {
+        super.onResume()
+        ListenerAlerts.schedule(applicationContext)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        ListenerAlerts.schedule(applicationContext)
+        if (Build.VERSION.SDK_INT >= 33 && !ListenerAlerts.prefs(this).getBoolean("asked", false)) {
+            ListenerAlerts.prefs(this).edit().putBoolean("asked", true).apply()
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                alertPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
         com.music.chordly.data.discord.SocialPresence.install(this, BuildConfig.DISCORD_APP_ID)
         enableEdgeToEdge()
         // Before the composition, so a cold launch from a widget's artwork has
@@ -463,7 +479,6 @@ class MainActivity : AppCompatActivity() {
         JamInviteLink.consume(intent)
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
-        ListenerAlerts.consume(intent)
         setContent {
             val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
             val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
@@ -583,7 +598,6 @@ class MainActivity : AppCompatActivity() {
         PlayerDeepLink.consume(intent)
         JamInviteLink.consume(intent)
         MusicLink.consume(intent)
-        ListenerAlerts.consume(intent)
     }
 }
 
@@ -827,7 +841,6 @@ private fun ChordlyApp(
     // The Replay year story, opened from its button on Home, and the card of it
     // the share sheet is up for. Apart from the ordinary Replay's, because the
     // year story is drawn from a calendar year rather than the page's period.
-    var yearStoryOpen by rememberSaveable { mutableStateOf(false) }
     var showSpotifyCanvasAuth by remember { mutableStateOf(false) }
 
     // Hosted here rather than inside SourcesScreen so its frosted card has
@@ -1758,6 +1771,12 @@ private fun ChordlyApp(
         source: QueueSource,
         boundedContext: Boolean = false,
         continuationToken: String? = null,
+        /**
+         * Every song in the player, however many: the whole list is there to
+         * scroll to and pick from in the queue. Only for a short, complete list
+         * — see the long-list rule below.
+         */
+        fullQueue: Boolean = false,
     ) {
         // A Spotify page lists songs it has not found on YouTube Music yet (or
         // never will); those can't be queued, so play the rest in their order.
@@ -1798,7 +1817,8 @@ private fun ChordlyApp(
                 // Any list too long to fit the window goes this way too, whatever
                 // page it came from: a whole library in the player is a whole
                 // library re-sent to every media controller on each queue edit.
-                val bounded = boundedContext || songs.size > BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT
+                val bounded = boundedContext ||
+                    (!fullQueue && songs.size > BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT)
                 if (bounded && !CastController.state.value.casting) {
                     c.playBoundedContext(songs, index, source, continuationToken)
                 } else {
@@ -2014,6 +2034,58 @@ private fun ChordlyApp(
             if (hints != null) TopPicks.moodStation(mood, hints) else TopPicks.moodStation(mood),
             title,
         )
+    }
+    /**
+     * Home's Santa cap: a Christmas playlist, played as
+     * [MainViewModel.ChristmasPlaylist.shuffle] says.
+     *
+     * In order, it picks up after the last of the playlist's tracks played
+     * (the first, the first time) with shuffle off, and the queue pages in
+     * the rest of the playlist as it plays, as a playlist page's Play does. Shuffled, shuffle goes on before the queue is built, as a release
+     * page's Shuffle does, so the whole queue comes out shuffled, from a
+     * random track.
+     */
+    val playChristmas: () -> Unit = {
+        if (!refusedByHost()) {
+            viewModel.christmasPlaylist { result ->
+                result.fold(
+                    onSuccess = { playlist ->
+                        val label = context.getString(R.string.christmas_playlist)
+                        val queue = playlist.songs.map {
+                            it.copy(
+                                playbackSource = label,
+                                playbackSourceType = PlaybackSourceType.BROWSE,
+                                playbackSourceId = playlist.browseId,
+                            )
+                        }
+                        val source = QueueSource(label, PlaybackSourceType.BROWSE, playlist.browseId)
+                        if (playlist.shuffle) {
+                            QueueShuffle.enableForNextQueue()
+                            playFrom(queue, playlist.start, source)
+                        } else {
+                            QueueShuffle.disableForNextQueue()
+                            // All of a short playlist goes in the player, so the
+                            // tracks queued after its last — the ones already
+                            // heard — can be scrolled to and played again. A
+                            // longer one keeps the usual window.
+                            val whole = playlist.continuation == null &&
+                                queue.size <= ChristmasProgress.FULL_QUEUE_MAX
+                            playFrom(
+                                queue,
+                                playlist.start,
+                                source,
+                                boundedContext = playlist.continuation != null,
+                                continuationToken = playlist.continuation,
+                                fullQueue = whole,
+                            )
+                        }
+                    },
+                    onFailure = {
+                        Toast.makeText(context, context.getString(R.string.couldnt_load_tracks), Toast.LENGTH_SHORT).show()
+                    },
+                )
+            }
+        }
     }
     val addToQueue: (Song) -> Unit = { song ->
         scope.launch {
@@ -2417,9 +2489,6 @@ private fun ChordlyApp(
      * permission arrives as forty loose tracks.
      */
     var downloadPendingFrom by remember { mutableStateOf<DownloadTarget?>(null) }
-    val notifyPermission = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { /* Refusing costs the progress notification, not the download. */ }
     val storagePermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
     ) { granted ->
@@ -2543,18 +2612,6 @@ private fun ChordlyApp(
                     context,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE,
                 ) != PackageManager.PERMISSION_GRANTED
-
-            // Asked for here rather than at launch because here is where it means
-            // something: a download is the first thing this app does that the user
-            // is expected to walk away from.
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                ContextCompat.checkSelfPermission(
-                    context,
-                    Manifest.permission.POST_NOTIFICATIONS,
-                ) != PackageManager.PERMISSION_GRANTED
-            ) {
-                notifyPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
 
             if (needsStorage) {
                 downloadPending = songs
@@ -2723,26 +2780,6 @@ private fun ChordlyApp(
     val replayOpen = route == AppRoute.Replay || replayStory != null || showReplayShare
     val replayPageOpen = replayEntryId != null || replayStory != null || showReplayShare
     val (replay, setReplayPeriod) = rememberReplayState(replayOpen, replayPageOpen)
-    // The year the Home button offers. Read only while Home or the story is up.
-    val replayYear = com.music.chordly.ui.replay.year.rememberReplayYear(
-        active = selectedTab == TAB_HOME || yearStoryOpen,
-    )
-    val replayYearDescription = replayYear?.let {
-        stringResource(R.string.replay_year_open, it.year.toString())
-    }
-    val replayYearBadge = remember(replayYear, replayYearDescription) {
-        replayYear?.let { year ->
-            com.music.chordly.ui.screens.ReplayYearBadge(
-                year = year.year,
-                artworkUrl = year.data.summary.songs.firstOrNull()?.song?.thumbnailUrl,
-                contentDescription = replayYearDescription.orEmpty(),
-                onOpen = { yearStoryOpen = true },
-            )
-        }
-    }
-    // The story has its own soundtrack: whatever was playing stops for it, and
-    // stays stopped after, rather than coming back in under the last card.
-    LaunchedEffect(yearStoryOpen) { if (yearStoryOpen) controller?.pause() }
     // ---- The track in the player ----
     // Whatever started this track knew its title and its artwork, but rarely
     // which album or artist page it belongs to. Fill that in while the player
@@ -3334,6 +3371,7 @@ private fun ChordlyApp(
                                             null
                                         },
                                         contentPadding = listPadding,
+                                        onSortChange = AppSettings::setLibrarySort,
                                     )
                                 }
                             } else if (pageRoute == AppRoute.Moods) {
@@ -3818,8 +3856,8 @@ private fun ChordlyApp(
                                     onMoodsShowAll = { navigator.push(AppRoute.Moods) },
                                     // Nothing on Home is seen while the greeting covers it.
                                     artworkMotion = artworkMotion,
-                                    replayYear = replayYearBadge,
                                     homeLayout = homeLayout,
+                                    onSantaCapTap = playChristmas,
                                     onTopPickLongPress = { pick ->
                                         pick.browseId?.let { browseId ->
                                             onShelfLongPress(
@@ -4381,7 +4419,9 @@ private fun ChordlyApp(
                                 // folder offers (see `LocalSearchField`), adapted to
                                 // the one thing a playlist or album card carries: a
                                 // title.
-                                if (route is AppRoute.LibraryShowAll) {
+                                // The Playlists and Albums pages carry their own sort
+                                // control under the search field.
+                                if (route is AppRoute.LibraryShowAll && !usesSpotifyStylePage(route.shelf)) {
                                     Box {
                                         IconButton(onClick = { librarySortMenuOpen = true }) {
                                             Icon(
@@ -5354,14 +5394,6 @@ private fun ChordlyApp(
             }
         }
 
-        // ---- Replay year story ----
-        // Mounted over the window like the Replay story, for the same reason.
-        com.music.chordly.ui.replay.year.ReplayYearHost(
-            year = replayYear,
-            open = yearStoryOpen,
-            onClose = { yearStoryOpen = false },
-        )
-
         // ---- Track menu ----
         // In a recompose scope of its own: whether a menu is up is read in
         // here, and read in the app's own body it recomposed all of the app
@@ -5937,7 +5969,6 @@ private fun ChordlyApp(
 
         loginOverlay()
 
-        if (onboardingComplete) ListenerInbox { showUpdateDialog = true }
         if (showUpdateDialog && onboardingComplete) {
             updateNotice?.let { update ->
                 UpdateDialogHost(update, hazeState, onClose = { showUpdateDialog = false })

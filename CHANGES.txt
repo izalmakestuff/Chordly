@@ -1,3 +1,12 @@
+Chordly 1.14.0
+
+• Ask to join a Discord listening session. Hosts have two minutes to allow or decline from an Android notification. Display names are self-reported.
+• Control notifications through Android. The in-app inbox and yearly Home badge are gone.
+• Try the opt-in lock screen player and smart track buffering. Buffering a full track can increase storage and data use.
+• Search playlists and albums, switch between lists and grids, and see full-screen artwork on wide displays.
+• Updated glass progress indicators, haptics, instrumental lyric breaks, transition planning, karaoke fallback and Discord session recovery.
+• Simplified Playback settings. Automix, Karaoke, models and performance controls have been removed from this section.
+
 Chordly 1.13.0
 Optional notifications for recommendations, followed artists, app updates and announcements.
 
@@ -6,4 +15,4 @@ Chordly for Android | 21 December 2026
 Renamed application sources, resources and native entry points while keeping the installed package ID.
 Removed the separate TV, watch and Windows application targets.
 Added encrypted Discord session recovery, retry after connectivity loss and local session removal on disconnect.
-Updated build instructions and public support links. See licenses/ATTRIBUTION.txt for source history.
+Updated build instructions and public support links. See licenses/UPSTREAM.md for source history.

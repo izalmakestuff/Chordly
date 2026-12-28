@@ -475,11 +475,9 @@ private fun RichPresencePreview(
                 label = resolved(button1Text, DiscordRPC.DEFAULT_BUTTON_1),
                 enabled = song != null,
                 onClick = {
-                    song?.let {
-                        context.startActivity(
-                            Intent(Intent.ACTION_VIEW, DiscordRPC.watchUrl(it).toUri()),
-                        )
-                    }
+                    val url = com.music.chordly.data.discord.ListeningRequests.currentUrl()
+                    if (url != null) context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+                    else android.widget.Toast.makeText(context, "Start playback with Discord connected and notifications allowed.", android.widget.Toast.LENGTH_SHORT).show()
                 },
             )
         }

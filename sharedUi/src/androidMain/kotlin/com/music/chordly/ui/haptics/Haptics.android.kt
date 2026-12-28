@@ -42,7 +42,7 @@ actual class Haptics internal constructor(context: Context) {
 
 /** When the last haptic was played, so playback events can skip a duplicate. */
 private object PlaybackHapticGate {
-    private const val WINDOW_MS = 600L
+    private const val WINDOW_MS = 350L
 
     @Volatile private var lastAt = 0L
 
@@ -92,8 +92,8 @@ private class Beat(val kind: Kind, val scale: Float, val gapMs: Long) {
 }
 
 private fun rhythmOf(haptic: Haptic): List<Beat> = when (haptic) {
-    Haptic.Tick -> listOf(Beat(Beat.Kind.Tick, 0.35f, 0))
-    Haptic.Tap -> listOf(Beat(Beat.Kind.Click, 0.5f, 0))
+    Haptic.Tick -> listOf(Beat(Beat.Kind.Tick, 0.26f, 0))
+    Haptic.Tap -> listOf(Beat(Beat.Kind.Click, 0.58f, 0))
     Haptic.Select -> listOf(
         Beat(Beat.Kind.Tick, 0.4f, 0),
         Beat(Beat.Kind.Click, 0.75f, 18),
@@ -108,21 +108,19 @@ private fun rhythmOf(haptic: Haptic): List<Beat> = when (haptic) {
     )
     Haptic.SkipNext -> listOf(
         Beat(Beat.Kind.Tick, 0.4f, 0),
-        Beat(Beat.Kind.Tick, 0.55f, 16),
-        Beat(Beat.Kind.Click, 0.7f, 16),
+        Beat(Beat.Kind.Click, 0.8f, 24),
     )
     Haptic.SkipPrevious -> listOf(
         Beat(Beat.Kind.Click, 0.7f, 0),
-        Beat(Beat.Kind.Tick, 0.55f, 16),
-        Beat(Beat.Kind.Tick, 0.4f, 16),
+        Beat(Beat.Kind.Tick, 0.36f, 24),
     )
     Haptic.Resume -> listOf(
         Beat(Beat.Kind.LowTick, 0.5f, 0),
-        Beat(Beat.Kind.Click, 0.85f, 22),
+        Beat(Beat.Kind.Click, 0.88f, 16),
     )
     Haptic.Pause -> listOf(
         Beat(Beat.Kind.Click, 0.85f, 0),
-        Beat(Beat.Kind.LowTick, 0.4f, 22),
+        Beat(Beat.Kind.LowTick, 0.32f, 16),
     )
     Haptic.Expand -> listOf(
         Beat(Beat.Kind.Tick, 0.3f, 0),

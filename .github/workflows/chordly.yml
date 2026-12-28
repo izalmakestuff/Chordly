@@ -60,7 +60,17 @@ jobs:
       - run: chmod +x gradlew
       - name: Build compact Android APKs
         if: matrix.task == 'package'
-        run: ./gradlew :app:assembleProdDebug -Pchordly.compact=true -Pandroid.injected.testOnly=false -Pkotlin.compiler.execution.strategy=in-process --max-workers=2 -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" --stacktrace
+        env:
+          CHORDLY_GOOGLE_API_KEY: ${{ github.ref == 'refs/heads/main' && secrets.CHORDLY_GOOGLE_API_KEY || '' }}
+          CHORDLY_REQUEST_KEY: ${{ github.ref == 'refs/heads/main' && secrets.CHORDLY_REQUEST_KEY || '' }}
+        run: |
+          if [[ "$GITHUB_REF" == "refs/heads/main" ]]; then
+            if [[ -z "${CHORDLY_GOOGLE_API_KEY//[[:space:]]/}" || -z "${CHORDLY_REQUEST_KEY//[[:space:]]/}" ]]; then
+              echo "::error::Set both Chordly playback secrets before packaging main."
+              exit 1
+            fi
+          fi
+          ./gradlew --no-build-cache --no-configuration-cache :app:assembleProdDebug -Pchordly.compact=true -Pandroid.injected.testOnly=false -Pkotlin.compiler.execution.strategy=in-process --max-workers=2 -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" --stacktrace
       - name: Reject test-only, unsigned or mismatched APKs
         if: matrix.task == 'package'
         run: bash .github/scripts/verify-android.sh

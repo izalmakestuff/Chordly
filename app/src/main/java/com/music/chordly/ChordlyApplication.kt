@@ -175,6 +175,7 @@ class ChordlyApplication : Application(), SingletonImageLoader.Factory, Configur
         // and the clock offset are not restored — both are re-established on
         // the next connect, which is the only way to be sure they are current.
         ListenTogether.init(this)
+        com.music.chordly.data.discord.ListeningRequests.install(this)
         SearchHistory.init(this)
         LastPlayed.init(this)
         BoundedContextPersistence.init(this)

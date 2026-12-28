@@ -827,6 +827,20 @@ object ListenTogether {
 
     // ------------------------------------------------------------ joining --
 
+    internal suspend fun roomForDiscord(origin: String): Pair<String, String> = switchMutex.withLock {
+        val current = state.value
+        val room = if (current.inParty) {
+            check(current.you?.isHost == true && activePartyServerBase == origin)
+            check(current.members.size < current.maxMembers)
+            checkNotNull(current.code)
+        } else {
+            check(resolveHttpBase(effectiveIdleServerBase()) == origin)
+            doCreateOnServer(origin, nickname(), 5)
+        }
+        check(activePartyServerBase == origin)
+        room to checkNotNull(token)
+    }
+
     suspend fun createParty(nickname: String = nickname(), maxMembers: Int = 5): Result<String> = switchMutex.withLock {
         val primary = effectiveIdleServerBase()
         val primaryNormalized = resolveHttpBase(primary)

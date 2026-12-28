@@ -605,6 +605,12 @@ private fun RefreshPuck(refreshing: Boolean, pullFraction: () -> Float, modifier
     val pulling by remember { derivedStateOf { currentFraction() > 0f } }
     if (!refreshing && !pulling) return
 
+    val glass = LocalLiquidGlassEnabled.current && isGlassSupported()
+    val feedback = com.music.chordly.ui.haptics.rememberHaptics()
+    val armed by remember { derivedStateOf { currentFraction() >= 1f } }
+    androidx.compose.runtime.LaunchedEffect(armed) {
+        if (armed && !refreshing) feedback.play(com.music.chordly.ui.haptics.Haptic.Select)
+    }
     val travel = with(LocalDensity.current) { (PUCK_REST + PUCK_SIZE).toPx() }
     Box(
         modifier = modifier
@@ -627,9 +633,10 @@ private fun RefreshPuck(refreshing: Boolean, pullFraction: () -> Float, modifier
                     translationY = travel * eased - PUCK_SIZE.toPx()
                     alpha = (f * 3f).coerceAtMost(1f)
                 }
-                .shadow(6.dp, CircleShape)
                 .size(PUCK_SIZE)
-                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+                .then(if (glass) Modifier.liquidGlass(CircleShape) else Modifier
+                    .shadow(6.dp, CircleShape)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)),
             contentAlignment = Alignment.Center,
         ) {
             val indicatorModifier = Modifier.size(22.dp)

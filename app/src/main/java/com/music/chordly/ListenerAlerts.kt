@@ -9,30 +9,21 @@ import com.music.chordly.data.YtMusicRepository
 import java.net.URL
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.json.JSONArray
 import org.json.JSONObject
 
 internal object ListenerAlerts {
-    val open = MutableStateFlow(false)
     val kinds = mapOf("news" to "From Chordly", "update" to "App updates",
         "pick" to "Daily music pick", "artist" to "Followed artists")
-    private const val action = "com.music.chordly.INBOX"
     private val network = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
     fun account() = ChordlyApplication.authStore.activeSession?.let { "${it.accountId}:${it.activeProfileId}" }
     fun prefs(c: Context) = c.getSharedPreferences("listener-alerts", Context.MODE_PRIVATE)
     fun store(c: Context) = c.getSharedPreferences("inbox-" + Uri.encode(account() ?: "local"), Context.MODE_PRIVATE)
-    fun consume(intent: Intent?) {
-        if (intent?.action == action) {
-            intent.action = null
-            open.value = true
-        }
-    }
     fun schedule(c: Context, now: Boolean = false) {
         val wm = WorkManager.getInstance(c)
-        if (kinds.keys.none { prefs(c).getBoolean(it, false) }) {
+        if (c.getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() != true) {
             wm.cancelUniqueWork("listener-checks")
             wm.cancelUniqueWork("listener-now")
             return
@@ -47,7 +38,7 @@ internal object ListenerAlerts {
         val i = Intent(c, MainActivity::class.java)
         if (path.startsWith("watch?v=") || path.startsWith("browse/")) {
             i.setAction(Intent.ACTION_VIEW).data = Uri.parse("https://music.youtube.com/$path")
-        } else i.action = action
+        } else i.action = Intent.ACTION_MAIN
         return i
     }
 }
@@ -55,21 +46,16 @@ internal object ListenerAlerts {
 class ListenerWorker(c: Context, params: WorkerParameters) : CoroutineWorker(c, params) {
     private companion object { val lock = Mutex() }
     private val ctx = applicationContext
-    private val prefs = ListenerAlerts.prefs(ctx)
     private val who = ListenerAlerts.account()
     private val db = ListenerAlerts.store(ctx)
-    private fun enabled(kind: String) = who == ListenerAlerts.account() && prefs.getBoolean(kind, false) && !isStopped
+    private fun enabled(kind: String) = who == ListenerAlerts.account() && kind in ListenerAlerts.kinds && ctx.getSystemService(NotificationManager::class.java)?.areNotificationsEnabled() == true && !isStopped
     private fun seen() = db.getString("seen", "")!!.split(',').filter(String::isNotBlank)
     private fun send(kind: String, id: String, title: String, body: String, path: String = "") {
         val key = "$kind:$id"
         if (!enabled(kind) || key in seen()) return
-        val list = JSONArray(db.getString("items", "[]"))
-        while (list.length() >= 30) list.remove(0)
-        list.put(JSONObject().put("title", title).put("body", body).put("path", path).put("kind", kind))
-        db.edit().putString("items", list.toString())
-            .putString("seen", (seen() + key).takeLast(256).joinToString(",")).apply()
         val manager = ctx.getSystemService(NotificationManager::class.java) ?: return
         if (!manager.areNotificationsEnabled()) return
+        db.edit().remove("items").putString("seen", (seen() + key).takeLast(256).joinToString(",")).apply()
         val channel = "listener-$kind"
         manager.createNotificationChannel(NotificationChannel(channel, ListenerAlerts.kinds.getValue(kind),
             NotificationManager.IMPORTANCE_DEFAULT))

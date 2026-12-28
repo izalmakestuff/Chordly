@@ -30,4 +30,10 @@ See [LICENSE](LICENSE), [font licenses](licenses/) and [native dependencies](nat
 
 ## Notifications
 
-Open Settings → Notifications to opt into announcements, update alerts, daily suggestions and new releases. Checks run periodically while connected. Music preferences stay on the device. The first artist check establishes a baseline.
+Android asks once at startup on versions that require notification permission. Manage alerts in Android’s notification settings. Background checks cover announcements, updates, suggestions and releases. Listen Together requests require notifications and an active Discord presence. Names come from guests and are unverified.
+
+## Playback configuration
+
+Set `CHORDLY_GOOGLE_API_KEY` and `CHORDLY_REQUEST_KEY` as Actions repository secrets for main builds. Use only authorized values. For local development use environment variables. Client configuration can be recovered from an APK. Keep server credentials out of Android builds. Moving a value out of source leaves it in earlier commits.
+
+See [upstream changes](licenses/UPSTREAM.md) for source provenance.

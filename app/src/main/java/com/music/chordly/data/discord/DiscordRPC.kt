@@ -14,8 +14,8 @@ internal interface PresenceClient {
 
 class DiscordRPC {
     private val client = checkNotNull(provider).invoke()
-    suspend fun close() = client.clear()
-    suspend fun closeRPC() = client.release()
+    suspend fun close() { ListeningRequests.stop(); client.clear() }
+    suspend fun closeRPC() { ListeningRequests.stop(); client.release() }
 
     suspend fun updateSong(
         song: Song,
@@ -32,8 +32,12 @@ class DiscordRPC {
         activityName: String = "",
         audioQuality: String? = null,
     ) = runCatching {
+        val invite = if (button1Visible) ListeningRequests.start() else {
+            ListeningRequests.stop()
+            null
+        }
         val buttons = buildList {
-            if (button1Visible && song.videoId.matches(Regex("[A-Za-z0-9_-]{11}"))) add(buttonLabel(button1Text, DEFAULT_BUTTON_1, song) to watchUrl(song))
+            if (invite != null) add(buttonLabel(button1Text, DEFAULT_BUTTON_1, song) to invite)
             if (button2Visible) add(buttonLabel(button2Text, DEFAULT_BUTTON_2, song) to PROJECT_URL)
         }
         client.publish(song.title, listOfNotNull(song.artist, audioQuality).joinToString(" · "),
@@ -46,7 +50,7 @@ class DiscordRPC {
         val available get() = provider != null
         const val PROJECT_URL = "https://chordly.duckdns.org/"
 
-        const val DEFAULT_BUTTON_1 = "Listen on YouTube Music"
+        const val DEFAULT_BUTTON_1 = "Listen Together"
         const val DEFAULT_BUTTON_2 = "Visit Chordly"
 
         const val BRAND = "chordly"
@@ -62,9 +66,6 @@ class DiscordRPC {
                 else -> BRAND
             }
         }
-
-        fun watchUrl(song: Song): String =
-            "https://music.youtube.com/watch?v=${song.videoId}"
 
         /**
          * Resolves template variables in text.

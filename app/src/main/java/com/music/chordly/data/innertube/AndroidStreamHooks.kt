@@ -66,7 +66,11 @@ object AndroidStreamHooks {
         val webViewSupported by lazy { runCatching { CookieManager.getInstance() }.isSuccess }
         val poTokens = PoTokenGenerator(
             createMinter = { PoTokenWebView.getNewPoTokenGenerator(app) },
-            available = { webViewSupported },
+            available = {
+                webViewSupported &&
+                    com.music.chordly.BuildConfig.CHORDLY_GOOGLE_API_KEY.isNotBlank() &&
+                    com.music.chordly.BuildConfig.CHORDLY_REQUEST_KEY.isNotBlank()
+            },
         )
         InnerTubeXResolver.init(
             filesDir = app.filesDir,

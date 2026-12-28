@@ -122,7 +122,18 @@ internal class SocialPresence(private val id: Long) : PresenceClient {
                 var expires = deadline
                 while (isActive) {
                     if (retry) {
-                        val grant = withContext(Dispatchers.IO) { store.read() }
+                        // Android Keystore can be briefly unavailable during startup.
+                        val grant = withContext(Dispatchers.IO) {
+                            var saved = store.read()
+                            if (saved == null && store.hasGrant()) {
+                                for (pause in listOf(500L, 1500L, 4000L)) {
+                                    delay(pause)
+                                    saved = store.read()
+                                    if (saved != null) break
+                                }
+                            }
+                            saved
+                        }
                         if (grant == null) {
                             link.value = if (restore && expires == 0L) Link.Idle else Link.Failed
                             return@launch
@@ -135,8 +146,23 @@ internal class SocialPresence(private val id: Long) : PresenceClient {
                     sdk.takeRotation()?.let { grant ->
                         val owner = coroutineContext.job
                         withContext(Dispatchers.IO + NonCancellable) {
-                            runCatching { synchronized(store) { if (owner.isActive) store.save(grant) else grant.fill(0) } }.onFailure {
-                                android.util.Log.w("Chordly", "Discord session storage unavailable")
+                            // Persist a rotation before reconnecting. The old grant may
+                            // already be revoked. Never resurrect a session after unlink.
+                            try {
+                                for (attempt in 0..2) {
+                                    if (!owner.isActive) break
+                                    try {
+                                        synchronized(store) {
+                                            if (owner.isActive) store.save(grant.copyOf())
+                                        }
+                                        break
+                                    } catch (_: Exception) {
+                                        if (attempt == 2) android.util.Log.w("Chordly", "Discord session storage unavailable")
+                                        else delay(200L * (attempt + 1))
+                                    }
+                                }
+                            } finally {
+                                grant.fill(0)
                             }
                         }
                         ensureActive()

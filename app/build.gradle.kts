@@ -24,6 +24,15 @@ val localProps = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
+// Build-time values are recoverable from distributed APKs.
+fun chordlyPlaybackValue(name: String): String {
+    val value = System.getenv(name)?.trim().orEmpty()
+    require(value.matches(Regex("[A-Za-z0-9_-]*"))) { "Invalid format for $name" }
+    return value
+}
+val chordlyGoogleKey = chordlyPlaybackValue("CHORDLY_GOOGLE_API_KEY")
+val chordlyRequestKey = chordlyPlaybackValue("CHORDLY_REQUEST_KEY")
+
 val lastfmApiKey: String = (
     localProps.getProperty("LASTFM_API_KEY")
         ?: System.getenv("LASTFM_API_KEY")
@@ -99,6 +108,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Last.fm credentials are supplied locally and never committed.
+        buildConfigField("String", "CHORDLY_GOOGLE_API_KEY", "\"$chordlyGoogleKey\"")
+        buildConfigField("String", "CHORDLY_REQUEST_KEY", "\"$chordlyRequestKey\"")
         buildConfigField("String", "LASTFM_API_KEY", "\"${lastfmApiKey.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         buildConfigField("String", "LASTFM_SECRET", "\"${lastfmSecret.replace("\\", "\\\\").replace("\"", "\\\"")}\"")
         buildConfigField(

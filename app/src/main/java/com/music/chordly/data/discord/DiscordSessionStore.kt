@@ -24,6 +24,8 @@ internal class DiscordSessionStore(context: Context, id: Long) {
             generateKey()
         }
 
+    @Synchronized fun hasGrant(): Boolean = file.baseFile.exists() || File(file.baseFile.path + ".bak").exists()
+
     @Synchronized fun read(): ByteArray? = runCatching {
         val bytes = file.readFully()
         require(bytes.size in 29..16412)
