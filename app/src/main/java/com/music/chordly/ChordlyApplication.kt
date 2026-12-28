@@ -324,7 +324,7 @@ class ChordlyApplication : Application(), SingletonImageLoader.Factory, Configur
             .diskCache {
                 DiskCache.Builder()
                     .directory(cacheDir.resolve("image_cache"))
-                    .maxSizeBytes(100L * 1024 * 1024)
+                    .maxSizeBytes(com.music.chordly.data.settings.StreamCachePolicy.COVERS)
                     .build()
             }
             // Covers arriving with a hard cut read as the list flickering as

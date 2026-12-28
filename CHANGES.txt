@@ -1,3 +1,8 @@
+Chordly 1.14.2
+Fixed the clipped Try another provider button in Lyrics. On narrow screens, tap the refresh icon to change providers.
+Reduced default storage for streamed songs, cover art and looping video. You can now set the song cache as low as 32 MB in Settings → Storage.
+Existing custom song cache limits and explicit downloads are preserved. Older automatically cached tracks may need to stream again.
+
 Chordly 1.14.1
 Reduced the rendering work for glass controls and scrolling settings.
 Adjusted mini-player expansion and collapse in both visual modes.

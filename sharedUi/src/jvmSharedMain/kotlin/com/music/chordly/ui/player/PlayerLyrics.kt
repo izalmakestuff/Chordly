@@ -53,6 +53,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -558,50 +560,71 @@ internal fun LyricsStatusWithChange(
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
-    Row(
-        modifier = modifier.additiveChrome(LocalPlayerChrome.current),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = status,
-            style = MaterialTheme.typography.titleMedium,
-            color = chromeWhite(0.55f),
-            textDecoration = if (onStatusClick != null) TextDecoration.Underline else null,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .then(
-                    if (onStatusClick != null) {
-                        Modifier.clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                        ) {
-                            haptics.play(Haptic.Select)
-                            onStatusClick()
-                        }
-                    } else {
-                        Modifier
-                    },
-                ),
-        )
-        if (onTryAnotherProvider != null) {
-            val action = stringResource(Res.string.lyrics_try_another)
+    BoxWithConstraints(modifier.additiveChrome(LocalPlayerChrome.current)) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Text(
-                text = action,
-                style = MaterialTheme.typography.labelMedium,
-                color = chromeWhite(0.95f),
+                text = status,
+                style = MaterialTheme.typography.titleMedium,
+                color = chromeWhite(0.55f),
+                textDecoration = if (onStatusClick != null) TextDecoration.Underline else null,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(start = 6.dp)
-                    .clip(CircleShape)
-                    .chordlySurface(CircleShape, Color.White.copy(alpha = 0.13f), lens = false)
-                    .clickable(onClickLabel = action) {
-                        haptics.play(Haptic.Select)
-                        onTryAnotherProvider()
-                    }
-                    .padding(horizontal = 10.dp, vertical = 7.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (onStatusClick != null) {
+                            Modifier.clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                            ) {
+                                haptics.play(Haptic.Select)
+                                onStatusClick()
+                            }
+                        } else {
+                            Modifier
+                        },
+                    ),
             )
+            if (onTryAnotherProvider != null) {
+                val action = stringResource(Res.string.lyrics_try_another)
+                val style = MaterialTheme.typography.labelMedium
+                val measured = rememberTextMeasurer().measure(action, style = style, maxLines = 1, softWrap = false)
+                // Always leave the current provider accessible. Long translations,
+                // large fonts and narrow landscape panes get the icon instead.
+                val compact = with(LocalDensity.current) {
+                    measured.size.width.toDp() + 124.dp > this@BoxWithConstraints.maxWidth ||
+                        measured.size.height.toDp() + 12.dp > this@BoxWithConstraints.maxHeight
+                }
+                Box(
+                    modifier = Modifier.padding(start = 6.dp)
+                        .height(48.dp)
+                        .clip(CircleShape)
+                        .clickable(onClickLabel = action, role = androidx.compose.ui.semantics.Role.Button) {
+                            haptics.play(Haptic.Select)
+                            onTryAnotherProvider()
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val glass = Modifier.chordlySurface(CircleShape, Color.White.copy(alpha = 0.13f), lens = false)
+                    if (compact) {
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = action,
+                            tint = chromeWhite(0.95f),
+                            modifier = Modifier.padding(horizontal = 6.dp).then(glass).size(36.dp).padding(8.dp),
+                        )
+                    } else {
+                        Text(
+                            text = action, style = style, color = chromeWhite(0.95f),
+                            maxLines = 1, softWrap = false,
+                            modifier = glass.padding(horizontal = 10.dp, vertical = 6.dp),
+                        )
+                    }
+                }
+            }
         }
     }
 }

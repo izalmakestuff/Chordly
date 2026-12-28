@@ -163,6 +163,7 @@ import com.music.chordly.data.LocalMediaRepository
 import com.music.chordly.data.NerdStats
 import com.music.chordly.data.listentogether.ListenTogether
 import com.music.chordly.data.settings.AppSettings
+import com.music.chordly.data.settings.StreamCachePolicy
 import com.music.chordly.data.settings.OutputPcmMode
 import com.music.chordly.data.settings.BitPerfectMode
 import com.music.chordly.playback.AudioOutputStatus
@@ -1763,7 +1764,7 @@ fun SettingsScreen(
         val cacheUnlimited = cacheLimitBytes == AppSettings.UNLIMITED_CACHE_LIMIT_BYTES
         // The slider's last stop, one step past the largest fixed size, is
         // "Unlimited" — see [AppSettings.setAudioCacheLimitBytes].
-        val cacheLimitMb = if (cacheUnlimited) CACHE_UNLIMITED_STOP_MB else (cacheLimitBytes / (1024 * 1024)).toInt()
+        val cacheLimitMb = if (cacheUnlimited) StreamCachePolicy.stops.last() else (cacheLimitBytes / (1024 * 1024)).toInt()
         val unlimitedLabel = stringResource(R.string.song_cache_unlimited)
         val cacheLimitLabel = if (cacheUnlimited) unlimitedLabel else formatCacheSize(cacheLimitMb)
         if (shows(SettingsCategory.STORAGE)) SearchableSettingsGroup(search, header = stringResource(R.string.storage)) {
@@ -1794,13 +1795,13 @@ fun SettingsScreen(
                         else -> stringResource(R.string.song_cache_limit_subtitle)
                     },
                     value = cacheLimitLabel,
-                    sliderValue = cacheLimitMb.toFloat(),
-                    onSliderValue = {
-                        AppSettings.setAudioCacheLimitBytes(it.roundToInt().toLong() * 1024 * 1024)
+                    sliderValue = StreamCachePolicy.index(cacheLimitBytes).toFloat(),
+                    onSliderValue = { index ->
+                        val mb = StreamCachePolicy.stops[index.roundToInt()]
+                        AppSettings.setAudioCacheLimitBytes(mb * StreamCachePolicy.MIB)
                     },
-                    valueRange = (AppSettings.DEFAULT_CACHE_LIMIT_BYTES / (1024 * 1024)).toFloat()..
-                        CACHE_UNLIMITED_STOP_MB.toFloat(),
-                    steps = 19,
+                    valueRange = 0f..StreamCachePolicy.stops.lastIndex.toFloat(),
+                    steps = StreamCachePolicy.stops.size - 2,
                 )
             }
             val clearSongCacheTitle = stringResource(R.string.clear_song_cache)
@@ -2379,12 +2380,6 @@ internal fun openEqualizer(context: Context, sessionId: Int) {
 
 /** Above this, the cache limit slider's subtitle warns rather than reassures. */
 private const val CACHE_WARNING_MB = 2048
-
-/**
- * Where the cache limit slider's "Unlimited" stop sits: one 512MB step past
- * [AppSettings.MAX_CACHE_LIMIT_BYTES], so the fixed sizes keep their positions.
- */
-private const val CACHE_UNLIMITED_STOP_MB = 10 * 1024 + 512
 
 /** "512 MB", "2 GB", "2.5 GB" — whichever reads more naturally at that size. */
 private fun formatCacheSize(mb: Int): String {

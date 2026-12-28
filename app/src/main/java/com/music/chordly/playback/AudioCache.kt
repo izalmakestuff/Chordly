@@ -79,8 +79,7 @@ object AudioCache {
     private const val TAG = "Chordly"
 
     /**
-     * The disk budget, straight from [AppSettings] — 512MB by default, roughly
-     * 150 tracks at the highest bitrate offered, adjustable up to 10GB — or
+     * The disk budget, straight from [AppSettings] — 96 MiB by default, adjustable up to 10GB — or
      * unlimited — from Settings. Least-recently-used entries are dropped past it, so it's a
      * ceiling rather than something the listener has to manage day to day.
      */

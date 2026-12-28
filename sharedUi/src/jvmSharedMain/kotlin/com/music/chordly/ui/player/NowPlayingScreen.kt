@@ -1108,6 +1108,10 @@ fun NowPlayingScreen(
     val lyricSlotHeight = with(density) {
         MaterialTheme.typography.titleMedium.lineHeight.takeIf { it.isSpecified }?.toDp() ?: 24.dp
     } + 8.dp
+    // The full lyrics action needs its own touch row, separate from the preview baseline.
+    val lyricsActionHeight = maxOf(48.dp, lyricSlotHeight, with(density) {
+        MaterialTheme.typography.labelMedium.lineHeight.takeIf { it.isSpecified }?.toDp() ?: 16.dp
+    } + 16.dp)
     val hideSongStatus by PlayerSettings.hideSongStatus.collectAsStateWithLifecycle()
 
     // Animated cover art: the looping video some labels publish alongside a
@@ -4866,7 +4870,11 @@ fun NowPlayingScreen(
                     // Animated, so opening the lyrics panel eases the controls down
                     // to make room for the source label rather than snapping them.
                     val lyricSlot by animateDpAsState(
-                        targetValue = if (lyricsPreviewHidden && !lyricsOpen) 0.dp else lyricSlotHeight,
+                        targetValue = when {
+                            lyricsOpen -> lyricsActionHeight
+                            lyricsPreviewHidden -> 0.dp
+                            else -> lyricSlotHeight
+                        },
                         label = "lyricSlot",
                     )
                     Box(
@@ -4901,10 +4909,7 @@ fun NowPlayingScreen(
                             status = lyricsTranslation.status,
                             onStatusClick = { showLyricsProviders = true },
                             onTryAnotherProvider = onTryAnotherProvider,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .offset(y = 6.dp)
-                                .padding(vertical = 4.dp),
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                     }

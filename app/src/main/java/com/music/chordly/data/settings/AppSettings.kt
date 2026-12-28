@@ -2209,7 +2209,7 @@ object AppSettings {
     }
 
     /**
-     * Clamped to [DEFAULT_CACHE_LIMIT_BYTES]..[MAX_CACHE_LIMIT_BYTES] — the floor is the default, not zero.
+     * The lowest setting is 32 MiB. Existing explicit limits remain in effect.
      * Anything past [MAX_CACHE_LIMIT_BYTES] is [UNLIMITED_CACHE_LIMIT_BYTES].
      */
     fun setAudioCacheLimitBytes(value: Long) {
@@ -2219,8 +2219,7 @@ object AppSettings {
     }
 
     private fun clampCacheLimit(value: Long): Long =
-        if (value > MAX_CACHE_LIMIT_BYTES) UNLIMITED_CACHE_LIMIT_BYTES
-        else value.coerceAtLeast(DEFAULT_CACHE_LIMIT_BYTES)
+        StreamCachePolicy.limit(value)
 
     fun setShowCacheFolder(value: Boolean) {
         showCacheFolder.value = value
@@ -2748,8 +2747,8 @@ object AppSettings {
     const val MIN_RESONANCE_THRESHOLD_PERCENT = 10
     const val MAX_RESONANCE_THRESHOLD_PERCENT = 100
 
-    const val DEFAULT_CACHE_LIMIT_BYTES = 512L * 1024 * 1024
-    const val MAX_CACHE_LIMIT_BYTES = 10L * 1024 * 1024 * 1024
+    const val DEFAULT_CACHE_LIMIT_BYTES = StreamCachePolicy.AUDIO
+    const val MAX_CACHE_LIMIT_BYTES = StreamCachePolicy.MAX_AUDIO
 
     /** The cache limit with no ceiling: only free storage bounds it. */
     const val UNLIMITED_CACHE_LIMIT_BYTES = Long.MAX_VALUE

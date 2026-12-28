@@ -79,7 +79,7 @@ class DynamicLruCacheEvictor(
     }
 
     override fun onSpanAdded(cache: Cache, span: CacheSpan) {
-        if (isHead(span) && protectedSize + span.length <= headBudgetBytes) {
+        if (isHead(span) && protectedSize + span.length <= minOf(headBudgetBytes, maxBytes / 4)) {
             protectedHeads.add(span)
             protectedSize += span.length
         } else {
