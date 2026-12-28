@@ -1018,6 +1018,7 @@ fun NowPlayingScreen(
     lyricsSource: LyricsSource?,
     lyricsProviderStates: Map<LyricsSource, LyricsProviderState>,
     onSelectLyricsProvider: (LyricsSource) -> Unit,
+    onTryAnotherProvider: () -> Unit,
     lyricsUnavailable: Boolean,
     lyricsOffsetOpen: Boolean,
     onDismissLyricsOffset: () -> Unit,
@@ -2907,6 +2908,7 @@ fun NowPlayingScreen(
                             },
                             status = lyricsTranslation.status,
                             onStatusClick = { showLyricsProviders = true },
+                            onTryAnotherProvider = onTryAnotherProvider,
                             picking = lyricPicker.picking,
                             pickBar = {
                                 LyricsPickBar(
@@ -4898,6 +4900,7 @@ fun NowPlayingScreen(
                         LyricsStatusWithChange(
                             status = lyricsTranslation.status,
                             onStatusClick = { showLyricsProviders = true },
+                            onTryAnotherProvider = onTryAnotherProvider,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .offset(y = 6.dp)

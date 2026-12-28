@@ -25,15 +25,15 @@ import kotlin.math.abs
 
 /**
  * The spring every open and close runs on: critically damped, so it never
- * bounces, with about 0.45s of response — the way Apple Music's player sheet
+ * bounces, with a short settling tail — the way Apple Music's player sheet
  * moves. Unlike a timed ease it has no fast end: it leaves briskly and then
  * spends most of its time settling, slower and slower, into place, which is
  * where the eye is following the artwork home.
  */
-private const val SLIDE_STIFFNESS = 260f
+private const val SLIDE_STIFFNESS = 350f
 
 /** Close enough to stop, in pixels — rather than a spring's whole long tail. */
-private const val SLIDE_SETTLED_PX = 1f
+private const val SLIDE_SETTLED_PX = 2f
 
 /** How old the sheet's last movement can be and still count as its speed. */
 private const val SHEET_VELOCITY_FRESH_MS = 80f
@@ -136,19 +136,19 @@ class PlayerSheetMotion(
 
     /**
      * What the sheet's content adds to the sheet's own offset to stand at
-     * [held]. In whole pixels on both sides, so the two land exactly where
-     * [position] says — and nothing at all when the sheet is in charge.
+     * [held]. Preserve subpixel travel until the sheet takes over,
+     * then leave the content at its native position.
      */
-    fun contentOffsetPx(): Int {
+    fun contentOffsetPx(): Float {
         val target = held
         val sheetAt = sheetOffset().takeUnless { it.isNaN() } ?: 0f
         if (target.isNaN()) {
             // Read every frame the sheet moves, which is what this is placed
             // on — so the sheet's speed comes for the price of a subtraction.
             sampleSheet(sheetAt)
-            return 0
+            return 0f
         }
-        return target.toInt() - sheetAt.toInt()
+        return target - sheetAt
     }
 
     private fun sampleSheet(at: Float) {

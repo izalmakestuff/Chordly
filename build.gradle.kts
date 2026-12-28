@@ -37,8 +37,8 @@ buildscript {
  * No "v" in the name — the in-app updater reads it as a number; the "v" is the
  * release tag's alone.
  */
-extra["chordlyVersionCode"] = 55
-extra["chordlyVersionName"] = "1.14.0"
+extra["chordlyVersionCode"] = 56
+extra["chordlyVersionName"] = "1.14.1"
 
 /*
  * Bump this by hand before cutting each sideloaded test build ("beta2",

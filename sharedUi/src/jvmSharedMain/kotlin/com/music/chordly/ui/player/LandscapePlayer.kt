@@ -654,6 +654,7 @@ internal fun LandscapeLyricsPane(
     placeholder: String,
     status: String,
     onStatusClick: () -> Unit,
+    onTryAnotherProvider: (() -> Unit)? = null,
     /** Whether lines are being picked, which is what the bar stands in for. */
     picking: Boolean = false,
     /** The pick bar itself, drawn in place of the row below. */
@@ -713,6 +714,7 @@ internal fun LandscapeLyricsPane(
                 LyricsStatusWithChange(
                     status = status,
                     onStatusClick = onStatusClick,
+                    onTryAnotherProvider = onTryAnotherProvider,
                 )
             }
             Box(Modifier.height(34.dp).widthIn(min = LYRICS_TOGGLE_SLOT), contentAlignment = Alignment.CenterEnd) {

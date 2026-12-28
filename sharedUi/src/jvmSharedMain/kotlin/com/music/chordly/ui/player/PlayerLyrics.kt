@@ -554,6 +554,7 @@ internal fun LyricsStatusWithChange(
     status: String,
     /** Present when [status] names something the reader can switch away from. */
     onStatusClick: (() -> Unit)? = null,
+    onTryAnotherProvider: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val haptics = rememberHaptics()
@@ -584,6 +585,24 @@ internal fun LyricsStatusWithChange(
                     },
                 ),
         )
+        if (onTryAnotherProvider != null) {
+            val action = stringResource(Res.string.lyrics_try_another)
+            Text(
+                text = action,
+                style = MaterialTheme.typography.labelMedium,
+                color = chromeWhite(0.95f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(start = 6.dp)
+                    .clip(CircleShape)
+                    .chordlySurface(CircleShape, Color.White.copy(alpha = 0.13f), lens = false)
+                    .clickable(onClickLabel = action) {
+                        haptics.play(Haptic.Select)
+                        onTryAnotherProvider()
+                    }
+                    .padding(horizontal = 10.dp, vertical = 7.dp),
+            )
+        }
     }
 }
 

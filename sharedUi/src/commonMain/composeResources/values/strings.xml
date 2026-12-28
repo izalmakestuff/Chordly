@@ -334,4 +334,5 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="lyrics_try_another">Try another provider</string>
 </resources>

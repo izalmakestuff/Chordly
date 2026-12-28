@@ -1,3 +1,8 @@
+Chordly 1.14.1
+Reduced the rendering work for glass controls and scrolling settings.
+Adjusted mini-player expansion and collapse in both visual modes.
+Use Try another provider in Lyrics to find a different match for this song.
+
 Chordly 1.14.0
 
 • Ask to join a Discord listening session. Hosts have two minutes to allow or decline from an Android notification. Display names are self-reported.

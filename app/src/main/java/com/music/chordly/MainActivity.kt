@@ -514,20 +514,14 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 val appBackdrop = rememberLayerBackdrop(onDraw = paintBackdrop)
-                // A separate, static underlay avoids feeding glass controls back into themselves.
-                val floor = rememberLayerBackdrop()
-                val simpleGlass by AppSettings.glassPerformance.collectAsStateWithLifecycle()
-                val fullGlass = liquidGlassEnabled && isGlassSupported() && !reduceGlass && !simpleGlass
-                val lens: com.music.chordly.ui.components.GlassLayer = { shape ->
-                    Modifier.liquidGlass(shape, floor = floor)
-                }
+                // Static list surfaces use the shared glass tint and rim. Only
+                // floating controls sample the live page behind them.
                 CompositionLocalProvider(
                     LocalOverscrollFactory provides iosOverscrollFactory,
                     LocalLiquidGlassEnabled provides liquidGlassEnabled,
                     com.music.chordly.ui.components.LocalChordlyGlass provides
                         (liquidGlassEnabled && isGlassSupported() && !reduceGlass),
                     LocalAppBackdrop provides appBackdrop,
-                    com.music.chordly.ui.components.LocalChordlyLens provides (if (fullGlass) lens else null),
                 ) {
                 // The window's width, measured rather than asked for.
                 //
@@ -541,7 +535,6 @@ class MainActivity : AppCompatActivity() {
                 // A measured constraint cannot be stale — it is the very width
                 // the split is about to be laid out in.
                 BoxWithConstraints(Modifier.fillMaxSize()) {
-                    if (fullGlass) Box(Modifier.fillMaxSize().layerBackdrop(floor).chordlyPage())
                     ChordlyApp(
                         darkTheme = darkTheme,
                         windowWidth = maxWidth,
@@ -3152,6 +3145,7 @@ private fun ChordlyApp(
             lyricsSource = lyricsSource,
             lyricsProviderStates = lyricsProviderStates,
             onSelectLyricsProvider = viewModel::selectLyricsProvider,
+            onTryAnotherProvider = viewModel::tryAnotherProvider,
             lyricsUnavailable = lyricsChecked && lyrics.isNullOrEmpty(),
             lyricsOffsetOpen = showLyricsOffset,
             onDismissLyricsOffset = { showLyricsOffset = false },
@@ -3184,8 +3178,7 @@ private fun ChordlyApp(
     Box(
         Modifier
             .fillMaxSize()
-            .then(if (com.music.chordly.ui.components.LocalChordlyLens.current == null)
-                Modifier.chordlyPage() else Modifier)
+            .chordlyPage()
             // Nothing of the page under a portrait player that is fully up:
             // that player is its own window, opaque from edge to edge, and
             // this one drawing on behind it — the page, the glass bar and the
@@ -5264,8 +5257,9 @@ private fun ChordlyApp(
                 Box(
                     Modifier
                         // Where the app is holding the player, if it is — see
-                        // [PlayerSheetMotion.contentOffsetPx]. Placement only.
-                        .offset { IntOffset(0, playerSheetMotion.contentOffsetPx()) }
+                        // [PlayerSheetMotion.contentOffsetPx]. Translate the recorded
+                        // layer without placing the entire player on every frame.
+                        .graphicsLayer { translationY = playerSheetMotion.contentOffsetPx() }
                         // The dim behind the player, from the window's top to
                         // its bottom whatever the player's offset, and as deep
                         // as the player is open.
@@ -5279,11 +5273,13 @@ private fun ChordlyApp(
                                 val top = playerSheetMotion.position().takeUnless { it.isNaN() } ?: 0f
                                 drawRect(
                                     color = Color.Black.copy(alpha = PLAYER_SCRIM_ALPHA * open),
-                                    topLeft = Offset(0f, -top.toInt().toFloat()),
+                                    topLeft = Offset(0f, -top),
                                     size = Size(size.width, size.height),
                                 )
                             }
                         }
+                        // Keep scrim invalidations out of the player display list.
+                        .graphicsLayer { }
                         .guardSheetFromContentTouches(nowPlayingSheetState)
                         // The sheet fills the window, so its height is the
                         // whole of its travel: hidden sits that far down.

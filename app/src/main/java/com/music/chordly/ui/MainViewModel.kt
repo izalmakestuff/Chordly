@@ -372,6 +372,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _lyricsChecked = MutableStateFlow(false)
     val lyricsChecked: StateFlow<Boolean> = _lyricsChecked.asStateFlow()
 
+    private var alternateJob: Job? = null
     private var lyricsJob: Job? = null
     private val manualLyricsJobs = mutableMapOf<LyricsSource, Job>()
 
@@ -440,6 +441,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // pausing is when the duration is most likely to arrive a frame late.
         if (localUri == null && durationMs <= 0L) return
         lyricsFor = key
+        alternateJob?.cancel()
         lyricsGeneration += 1
         val generation = lyricsGeneration
         currentLyricsRequest = LyricsRequest(videoId, title, artist, durationMs, album)
@@ -517,6 +519,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * from memory; misses are inert; only an untouched provider goes online.
      */
     fun selectLyricsProvider(source: LyricsSource) {
+        alternateJob?.cancel()
         val request = currentLyricsRequest ?: return
         when (_lyricsProviderStates.value[source]) {
             LyricsProviderState.FOUND -> {
@@ -532,6 +535,46 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 fetchLyricsProvider(request, lyricsGeneration, source)
             }
             LyricsProviderState.NOT_FOUND -> Unit
+        }
+    }
+
+    /** A one-track override. Preserve the current words until a different match arrives. */
+    fun tryAnotherProvider() {
+        if (alternateJob?.isActive == true) return
+        val request = currentLyricsRequest ?: return
+        val generation = lyricsGeneration
+        fun message(id: Int) = android.widget.Toast.makeText(
+            getApplication<Application>(), id, android.widget.Toast.LENGTH_SHORT,
+        ).show()
+        if (!AppSettings.syncedLyrics.value || request.durationMs <= 0L) {
+            message(com.music.chordly.R.string.lyrics_no_alternative)
+            return
+        }
+        alternateJob = viewModelScope.launch {
+            message(com.music.chordly.R.string.lyrics_check_alternatives)
+            lyricsJob?.join()
+            if (generation != lyricsGeneration) return@launch
+            val current = _lyricsSource.value
+            val previous = _lyrics.value
+            val order = alternateProviders(
+                LyricsSource.ordered(AppSettings.lyricsSourceOrder.value),
+                AppSettings.lyricsSources.value, current,
+            )
+            selectedLyricsSource = current
+            for (source in order) {
+                if (generation != lyricsGeneration) return@launch
+                if (lyricsProviderResults[source] == null) {
+                    fetchLyricsProvider(request, generation, source)
+                    manualLyricsJobs[source]?.join()
+                }
+                if (generation != lyricsGeneration) return@launch
+                val hit = lyricsProviderResults[source] ?: continue
+                if (hit.lines.isEmpty() || hit.lines == previous) continue
+                selectedLyricsSource = source
+                showLyricsResult(hit)
+                return@launch
+            }
+            message(com.music.chordly.R.string.lyrics_no_alternative)
         }
     }
 
@@ -4261,3 +4304,12 @@ internal fun lyricsLookupKey(
  */
 internal fun playlistImportBatches(videoIds: List<String>): List<List<String>> =
     videoIds.distinct().chunked(50)
+
+internal fun alternateProviders(
+    order: List<LyricsSource>, enabled: Set<LyricsSource>, current: LyricsSource?,
+): List<LyricsSource> {
+    val start = order.indexOf(current) + 1
+    return (order.drop(start) + order.take(start)).distinct().filter {
+        it != current && it in enabled && !it.hidden
+    }
+}
