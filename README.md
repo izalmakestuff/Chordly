@@ -35,5 +35,3 @@ Android asks once at startup on versions that require notification permission. M
 ## Playback configuration
 
 Set `CHORDLY_GOOGLE_API_KEY` and `CHORDLY_REQUEST_KEY` as Actions repository secrets for main builds. Use only authorized values. For local development use environment variables. Client configuration can be recovered from an APK. Keep server credentials out of Android builds. Moving a value out of source leaves it in earlier commits.
-
-See [upstream changes](licenses/UPSTREAM.md) for source provenance.
